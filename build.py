@@ -892,7 +892,7 @@ def home_tools():
              ("tools/stairs/", "≡", "#a8822f", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
               {"en": "Risers, treads, flights and a scaled section", "ar": "القوائم والنوائم والقلبات وقطاع بمقياس رسم"}),
              ("tools/render-prompt/", "✦", "#12355b", {"en": "AI render prompt builder", "ar": "منشئ برومبت الرندر بالذكاء الاصطناعي"},
-              {"en": "Weather, time, sun angle and materials in three languages", "ar": "الطقس والوقت وزاوية الشمس والخامات بثلاث لغات"})]
+              {"en": "Weather, light, materials, camera and style in three languages", "ar": "الطقس والإضاءة والخامات والكاميرا والأسلوب بثلاث لغات"})]
     items = "".join(f'<a class="card pcard" href="{h}"><span class="pbadge" style="background:{c}">{s}</span>'
                     f'<span><b>{bi(t)}</b><small>{bi(d)}</small></span></a>' for h, s, c, t, d in cards)
     course = ('<a class="card pcard" href="courses/thermal-comfort/"><span class="pbadge" style="background:#047857">10</span>'
@@ -1926,9 +1926,9 @@ def build_tools(profile):
         ("u-value/", wall, {"en": "Wall U-value and thermal insulation calculator", "ar": "حاسبة معامل U والعزل الحراري للحوائط"},
          {"en": "Build a wall layer by layer and see its thermal resistance, U-value, temperature profile and the saving from insulation.",
           "ar": "كوّن الحائط طبقة بطبقة، وشاهد مقاومته الحرارية ومعامل U وتغير الحرارة داخله والتوفير الناتج عن العزل."}),
-        ("render-prompt/", render, {"en": "AI render prompt builder: weather, time and materials", "ar": "منشئ برومبت الرندر المعماري: الطقس والوقت والخامات"},
-         {"en": "Pick weather, time of day, sun angle and facade materials, and copy a ready render prompt in Arabic, English and French.",
-          "ar": "اختر الطقس ووقت اليوم وزاوية الشمس وخامات الواجهة، وانسخ برومبت رندر جاهز بالعربية والإنجليزية والفرنسية."}),
+        ("render-prompt/", render, {"en": "AI render prompt builder for architecture", "ar": "منشئ برومبت الرندر المعماري بالذكاء الاصطناعي"},
+         {"en": "Pick weather, time, sun angle, materials, camera, style and context, and copy a ready prompt for Midjourney, Leonardo or Stable Diffusion in Arabic, English and French.",
+          "ar": "اختر الطقس والوقت وزاوية الشمس والخامات والكاميرا والأسلوب والمحيط، وانسخ برومبت جاهز لـ Midjourney أو Leonardo أو Stable Diffusion بالعربية والإنجليزية والفرنسية."}),
         ("u-value/#materials", table, {"en": "Thermal properties of building materials", "ar": "الخصائص الحرارية لمواد البناء"},
          {"en": "Density, thermal conductivity and thermal resistance of the main building materials in Egypt and the Arab world.",
           "ar": "الكثافة ومعامل التوصيل الحراري والمقاومة الحرارية لأهم مواد البناء في مصر والوطن العربي."}),
@@ -2045,7 +2045,7 @@ def write_search_index(profile, papers):
             ["waffle slab", "waffle mould", "ribbed slab", "two-way joist", "concrete quantities", "takeoff", "slab section",
              "بلاطة وافل", "قوالب", "حصر الخرسانة", "كميات الخرسانة", "عصب", "بلاطة معصبة"])
         add("tool", "tools/render-prompt/", {"en": "AI render prompt builder", "ar": "منشئ برومبت الرندر بالذكاء الاصطناعي"},
-            ["render", "AI render", "prompt", "prompt builder", "Midjourney", "weather", "time of day", "golden hour", "sun angle", "materials", "facade",
+            ["render", "AI render", "prompt", "prompt builder", "Midjourney", "weather", "time of day", "golden hour", "sun angle", "materials", "facade", "Leonardo", "Stable Diffusion", "negative prompt", "camera angle",
              "رندر", "إظهار معماري", "برومبت", "ذكاء اصطناعي", "الطقس", "الساعة الذهبية", "زاوية الشمس", "الخامات", "الواجهة"])
         add("tool", "tools/stairs/", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
             ["stairs", "staircase", "riser", "tread", "سلم", "سلالم", "درج", "قائمة", "نائمة", "بسطة"])

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Render Prompt Builder: Weather, Time, Sun &amp; Materials | Dr. Sayed Marey Nagy</title>
-<meta name="description" content="Free prompt builder for AI architectural renders: pick weather, time of day, sun angle and facade materials and get a ready prompt in Arabic, English and French. | أداة مجانية لكتابة برومبت الرندر المعماري بالذكاء الاصطناعي: اختر الطقس والوقت وزاوية الشمس والخامات.">
+<title>AI Render Prompt Builder for Architecture | Dr. Sayed Marey Nagy</title>
+<meta name="description" content="Free prompt builder for AI architectural renders: weather, time of day, sun angle, materials, camera, style and context, with Midjourney, Leonardo and Stable Diffusion syntax in Arabic, English and French. | أداة مجانية لكتابة برومبت الرندر المعماري بالذكاء الاصطناعي.">
 <meta name="author" content="Dr. Sayed Marey Nagy">
 <link rel="canonical" href="https://sayednagy81.github.io/tools/render-prompt/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI render prompt builder">
-<meta property="og:description" content="Free prompt builder for AI architectural renders: pick weather, time of day, sun angle and facade materials and get a ready prompt in Arabic, English and French. | أداة مجانية لكتابة برومبت الرندر المعماري بالذكاء الاصطناعي: اختر الطقس والوقت وزاوية الشمس والخامات.">
+<meta property="og:description" content="Free prompt builder for AI architectural renders: weather, time of day, sun angle, materials, camera, style and context, with Midjourney, Leonardo and Stable Diffusion syntax in Arabic, English and French. | أداة مجانية لكتابة برومبت الرندر المعماري بالذكاء الاصطناعي.">
 <meta property="og:url" content="https://sayednagy81.github.io/tools/render-prompt/">
 <link rel="icon" href="../../static/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,15 +23,16 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic"
 .band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
 header{background:var(--sky);color:#fff}
+header nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;font-size:15px}header nav a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 header h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
 header p{margin:0;color:#c9dbef;max-width:68ch}
-header nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px;font-size:15px}header nav a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 header .en{direction:ltr;text-align:right;font-size:15px;margin-top:4px}
 .main{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.prev{position:sticky;top:16px;align-self:start}}
 h2{font-size:20px;margin:0 0 4px;font-weight:600}
 h2 small{font-weight:400;color:var(--soft);font-size:14px;margin-inline-start:6px}
-.grp{margin-bottom:24px}
+h3.sec{font-size:15px;color:var(--soft);font-weight:600;margin:30px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+.grp{margin-bottom:22px}
 .hint{color:var(--soft);font-size:14px;margin:0 0 10px}
 .btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -44,8 +45,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 label{display:block;font-weight:600;margin-bottom:6px}
 label small{font-weight:400;color:var(--soft)}
-input{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+input[type=text]{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--sun)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
 .tool{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 .tool.main-btn{background:var(--sky);color:#fff;border-color:var(--sky)}
 svg{display:block;width:100%;height:auto;border-radius:14px}
@@ -55,10 +58,16 @@ svg{display:block;width:100%;height:auto;border-radius:14px}
 .outs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
 .box h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.box p{margin:0 0 12px;flex:1;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.box p{margin:0 0 12px;flex:1;font-size:16px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
 .box p[dir=ltr]{text-align:left}
 .copy{min-height:44px;border-radius:10px;border:0;background:var(--sun);color:var(--sunink);font-weight:600;padding:8px 14px}
 .ok{font-size:13px;color:var(--soft);font-weight:400}
+.favs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.favs li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.favs li span{flex:1 1 260px}
+.favs li small{display:block;color:var(--soft);font-size:13px}
+.favs .tool{min-height:40px;padding:6px 12px}
+.empty{color:var(--soft);font-size:15px;margin:12px 0 0}
 .how ol{margin:0;padding-inline-start:22px;max-width:70ch}
 .how li{margin-bottom:6px}
 @media(prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
@@ -67,18 +76,21 @@ svg{display:block;width:100%;height:auto;border-radius:14px}
 <body>
 <header class="band"><div class="wrap">
 <nav><a href="../../">الرئيسية · Home</a><a href="../">كل الأدوات · All tools</a></nav>
-<h1>منشئ برومبت الطقس والتوقيت</h1>
-<p>اختار الطقس ووقت اليوم وزاوية الشمس والخامات من الأزرار، والبرومبت يتكتب لوحده بالعربي والإنجليزي والفرنساوي، جاهز تنسخه في أي برنامج ذكاء اصطناعي للرندر.</p>
-<p class="en">Weather and time prompt builder for architectural renders</p>
+<h1>منشئ برومبت الرندر المعماري</h1>
+<p>اختار الطقس والوقت وزاوية الشمس والخامات واللقطة والأسلوب والمحيط من الأزرار، والبرومبت يتكتب لوحده بالعربي والإنجليزي والفرنساوي، جاهز تنسخه في أي برنامج ذكاء اصطناعي للرندر.</p>
+<p class="en">AI architectural render prompt builder: weather, time, sun, materials, camera, style and context</p>
 </div></header>
 
 <section class="band"><div class="wrap main">
 <div>
 <div class="grp">
 <label for="subj">المبنى أو المشهد <small>(اختياري، Building or scene)</small></label>
-<input id="subj" type="text" autocomplete="off" placeholder="مثال: مبنى كلية الهندسة، واجهة حجر صناعي، 4 أدوار">
+<input id="subj" type="text" autocomplete="off" placeholder="مثال: مبنى كلية الهندسة، 4 أدوار، فناء داخلي">
 </div>
 <div id="groups"></div>
+<h3 class="sec">إعدادات الإخراج · Output settings</h3>
+<div id="out-groups"></div>
+<label class="check" for="neg"><input type="checkbox" id="neg" checked> أضف سطر الحاجات اللي مش عايزها (Negative prompt)</label>
 <div class="tools">
 <button class="tool main-btn" id="rand" type="button">اختيار عشوائي · Random</button>
 <button class="tool" id="clear" type="button">مسح الاختيارات · Clear</button>
@@ -86,34 +98,40 @@ svg{display:block;width:100%;height:auto;border-radius:14px}
 </div>
 <div class="prev">
 <svg id="sky" viewBox="0 0 600 340" role="img" aria-label="معاينة الإضاءة"></svg>
-<p class="cap">معاينة تقريبية للإضاءة والطقس، مش رندر حقيقي.</p>
+<p class="cap">معاينة تقريبية للإضاءة والطقس والمحيط، مش رندر حقيقي.</p>
 <p class="chosen" id="chosen"></p>
 </div>
 </div></section>
 
 <section class="band out"><div class="wrap">
 <h2>البرومبت الجاهز <small>Generated prompt</small></h2>
-<p class="hint">بيتحدث مع كل اختيار. اضغط نسخ وحطه في Midjourney أو DALL·E أو Leonardo أو أي أداة تانية.</p>
+<p class="hint" id="tool-hint"></p>
 <div class="outs">
 <div class="box"><h3>العربية <span class="ok" id="ok-ar"></span></h3><p id="o-ar" dir="rtl"></p><button class="copy" type="button" data-l="ar">نسخ العربي</button></div>
 <div class="box"><h3>English <span class="ok" id="ok-en"></span></h3><p id="o-en" dir="ltr"></p><button class="copy" type="button" data-l="en">Copy English</button></div>
 <div class="box"><h3>Français <span class="ok" id="ok-fr"></span></h3><p id="o-fr" dir="ltr"></p><button class="copy" type="button" data-l="fr">Copier le français</button></div>
 </div>
-<div class="tools"><button class="tool main-btn" id="all" type="button">نسخ التلاتة مع بعض · Copy all</button><span class="ok" id="ok-all"></span></div>
+<div class="tools"><button class="tool main-btn" id="all" type="button">نسخ التلاتة مع بعض · Copy all</button><button class="tool" id="save" type="button">احفظ في المفضلة · Save favourite</button><span class="ok" id="ok-all"></span></div>
+
+<h2 style="margin-top:32px">المفضلة <small>Favourites, saved in this browser</small></h2>
+<ul class="favs" id="favs"></ul>
+<p class="empty" id="favs-empty">لسه مفيش برومبت محفوظ. اختار اللي يعجبك واضغط «احفظ في المفضلة».</p>
 </div></section>
 
 <section class="band how"><div class="wrap">
 <h2>طريقة الاستخدام</h2>
 <ol>
 <li>اكتب اسم المبنى أو وصف بسيط له لو حابب (ممكن تسيبه فاضي).</li>
-<li>اختار زرار واحد من كل مجموعة: الطقس، وقت اليوم، زاوية الشمس والظلال. وفي الخامات تقدر تختار أكتر من خامة. تدوس تاني على الزرار عشان تلغيه.</li>
-<li>البرومبت بيظهر تحت باللغات التلاتة. انسخ اللغة اللي برنامجك بيفهمها أحسن، وغالباً الإنجليزي هو الأدق.</li>
+<li>اختار زرار من كل مجموعة. الخامات تقدر تختار منها أكتر من واحدة، وتدوس تاني على أي زرار عشان تلغيه.</li>
+<li>من إعدادات الإخراج اختار نسبة الأبعاد والبرنامج اللي هتستخدمه، والبرومبت بيتظبط على طريقة كتابة البرنامج ده.</li>
+<li>انسخ اللغة اللي برنامجك بيفهمها أحسن، وغالباً الإنجليزي هو الأدق. واحفظ اللي عجبك في المفضلة عشان ترجعله بعدين.</li>
 </ol>
 </div></section>
 
 <script>
 {
 const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W=[
 {id:'clear',ar:'صافي ومشمس',en:'Clear',pa:'سماء صافية مشمسة ورؤية واضحة',pe:'clear sunny sky with crisp visibility',pf:'ciel dégagé et ensoleillé, visibilité nette'},
 {id:'partly',ar:'غائم جزئياً',en:'Partly cloudy',pa:'سماء غائمة جزئياً مع سحب ركامية متفرقة',pe:'partly cloudy sky with scattered cumulus clouds',pf:'ciel partiellement nuageux avec des cumulus épars'},
@@ -124,7 +142,7 @@ const W=[
 {id:'afterrain',ar:'بعد المطر',en:'After rain',pa:'بعد المطر، أرض مبلولة فيها برك وانعكاسات وسماء بتصفى',pe:'just after rain, wet pavement with puddles and reflections, clearing sky',pf:'juste après la pluie, chaussée mouillée avec flaques et reflets, ciel qui se dégage'},
 {id:'fog',ar:'ضباب كثيف',en:'Dense fog',pa:'ضباب كثيف والمباني بتختفي تدريجياً في الشبورة',pe:'dense fog, soft silhouettes fading into the mist',pf:'brouillard dense, silhouettes douces qui se fondent dans la brume'},
 {id:'snow',ar:'تلج',en:'Snow',pa:'تساقط تلج وأرض وأسطح مغطية بالتلج',pe:'falling snow, snow-covered ground and roofs',pf:'chute de neige, sol et toits enneigés'},
-{id:'storm',ar:'عاصفة رعدية',en:'Thunderstorm',pa:'عاصفة رعدية درامية وسحب داكنة وبرق في الخلفية',pe:'dramatic thunderstorm, dark storm clouds, lightning in the distance',pf:"orage spectaculaire, nuages sombres, éclairs au loin"}
+{id:'storm',ar:'عاصفة رعدية',en:'Thunderstorm',pa:'عاصفة رعدية درامية وسحب داكنة وبرق في الخلفية',pe:'dramatic thunderstorm, dark storm clouds, lightning in the distance',pf:'orage spectaculaire, nuages sombres, éclairs au loin'}
 ];
 const T=[
 {id:'dawn',ar:'الفجر',en:'Dawn',pa:'وقت الفجر بإضاءة زرقاء باهتة قبل الشروق',pe:'at dawn, pale blue light before sunrise',pf:"à l'aube, lumière bleu pâle avant le lever du soleil"},
@@ -162,36 +180,107 @@ const M=[
 {id:'marble',c:'#e4e1db',ar:'رخام',en:'Marble',pa:'رخام مصقول',pe:'polished marble',pf:'marbre poli'},
 {id:'green',c:'#5f8a4a',ar:'حائط أخضر',en:'Green wall',pa:'حائط أخضر بنباتات رأسية',pe:'living green wall with vertical planting',pf:'mur végétal'}
 ];
-const G=[{k:'w',ar:'الطقس',en:'Weather',items:W},{k:'t',ar:'وقت اليوم',en:'Time of day',items:T},{k:'s',ar:'زاوية الشمس والظلال',en:'Sun angle and shadows',items:S},{k:'m',ar:'الخامات',en:'Materials',items:M,multi:1}];
-const sel={w:'partly',t:'golden',s:'side',m:['caststone','glass']};
+const C=[
+{id:'bird',ar:'منظور عين الطائر',en:"Bird's-eye",pa:'منظور عين الطائر من درون فوق المبنى',pe:"aerial bird's-eye view from a drone",pf:"vue aérienne à vol d'oiseau depuis un drone"},
+{id:'eye',ar:'مستوى النظر',en:'Eye level',pa:'لقطة من مستوى نظر الإنسان في الشارع',pe:'eye-level street view at human height',pf:"vue à hauteur d'homme depuis la rue"},
+{id:'worm',ar:'منظور عين النملة',en:"Worm's-eye",pa:'منظور عين النملة من تحت لفوق',pe:"low worm's-eye view looking up",pf:'contre-plongée depuis le sol vers le haut'},
+{id:'interior',ar:'لقطة داخلية',en:'Interior',pa:'لقطة داخلية للفراغ',pe:'interior view of the space',pf:"vue intérieure de l'espace"},
+{id:'wide',ar:'عدسة واسعة',en:'Wide lens',pa:'عدسة واسعة 24 مم بخطوط رأسية مستقيمة',pe:'wide-angle 24mm lens with straight vertical lines',pf:'objectif grand-angle 24 mm, verticales droites'},
+{id:'tele',ar:'عدسة تيلي',en:'Telephoto',pa:'عدسة تيلي 85 مم بمنظور مضغوط',pe:'telephoto 85mm lens with compressed perspective',pf:'téléobjectif 85 mm, perspective compressée'}
+];
+const ST=[
+{id:'photo',ar:'واقعي',en:'Photorealistic',la:'رندر معماري واقعي يُظهر',le:'Photorealistic architectural render of',lf:'Rendu architectural photoréaliste :',ta:'إضاءة واقعية، تصوير معماري احترافي',te:'realistic global illumination, professional architectural photography',tf:"illumination globale réaliste, photographie d'architecture professionnelle"},
+{id:'sketch',ar:'اسكتش رصاص',en:'Pencil sketch',la:'اسكتش معماري بالقلم الرصاص يُظهر',le:'Hand-drawn architectural pencil sketch of',lf:'Croquis architectural au crayon :',ta:'خطوط حرة واثقة وتظليل خفيف على ورق أبيض',te:'loose confident linework, light shading on white paper',tf:'traits libres et assurés, ombrage léger sur papier blanc'},
+{id:'water',ar:'ألوان مائية',en:'Watercolour',la:'لوحة معمارية بالألوان المائية تُظهر',le:'Architectural watercolour illustration of',lf:'Aquarelle architecturale :',ta:'طبقات لون شفافة وملمس ورق واضح',te:'soft translucent washes, visible paper texture',tf:'lavis doux et transparents, texture du papier visible'},
+{id:'model',ar:'ماكيت',en:'Physical model',la:'صورة لماكيت معماري يُظهر',le:'Photograph of a physical architectural scale model of',lf:"Photographie d'une maquette d'architecture :",ta:'ماكيت من الورق المقوى والخشب البلسا على ترابيزة استوديو، عمق ميدان قليل',te:'white card and balsa wood model on a studio table, shallow depth of field',tf:'maquette en carton blanc et balsa sur une table de studio, faible profondeur de champ'},
+{id:'cine',ar:'سينمائي',en:'Cinematic',la:'رندر معماري سينمائي يُظهر',le:'Cinematic architectural render of',lf:'Rendu architectural cinématographique :',ta:'تدرج ألوان سينمائي وجو درامي كأنه لقطة من فيلم',te:'cinematic colour grading, moody atmosphere, film still',tf:'étalonnage cinématographique, atmosphère dramatique, image de film'}
+];
+const X=[
+{id:'city',ar:'مدينة',en:'City',pa:'وسط مدينة مزدحمة بمباني حوالين',pe:'in a dense city centre surrounded by buildings',pf:'dans un centre-ville dense entouré de bâtiments'},
+{id:'desert',ar:'صحراء',en:'Desert',pa:'في الصحراء وسط كثبان رملية',pe:'in the desert among sand dunes',pf:'dans le désert parmi les dunes de sable'},
+{id:'coast',ar:'ساحل',en:'Coast',pa:'على ساحل البحر بمنظر للمية',pe:'on the seafront with a view of the water',pf:'en bord de mer avec vue sur l’eau'},
+{id:'park',ar:'حديقة',en:'Park',pa:'وسط حديقة فيها شجر ولاندسكيب',pe:'in a landscaped park with trees',pf:'dans un parc paysager arboré'},
+{id:'egypt',ar:'شارع مصري',en:'Egyptian street',pa:'في شارع مصري فيه محلات ونخيل وحياة يومية',pe:'on a lively Egyptian street with shops, palm trees and everyday life',pf:'dans une rue égyptienne animée avec boutiques et palmiers'},
+{id:'campus',ar:'حرم جامعي',en:'Campus',pa:'داخل حرم جامعي بممرات وساحات',pe:'on a university campus with walkways and plazas',pf:'sur un campus universitaire avec allées et esplanades'}
+];
+const P=[
+{id:'both',ar:'ناس وعربيات',en:'People and cars',pa:'فيه ناس ماشية وعربيات',pe:'with people walking and cars',pf:'avec des passants et des voitures'},
+{id:'people',ar:'ناس بس',en:'People only',pa:'فيه ناس ماشية ومفيش عربيات',pe:'with people walking, no cars',pf:'avec des passants, sans voitures'},
+{id:'cars',ar:'عربيات بس',en:'Cars only',pa:'فيه عربيات ومفيش ناس',pe:'with cars, no people',pf:'avec des voitures, sans passants'},
+{id:'empty',ar:'فاضي',en:'Empty',pa:'المكان فاضي من الناس والعربيات',pe:'empty scene, no people and no cars',pf:'scène vide, sans passants ni voitures'}
+];
+const AR=[{id:'16:9',ar:'16:9',en:'Wide'},{id:'1:1',ar:'1:1',en:'Square'},{id:'9:16',ar:'9:16',en:'Story'},{id:'4:3',ar:'4:3',en:'Classic'},{id:'3:2',ar:'3:2',en:'Photo'}];
+const SZ={'16:9':'1344×768','1:1':'1024×1024','9:16':'768×1344','4:3':'1152×896','3:2':'1216×832'};
+const TL=[{id:'general',ar:'عام',en:'ChatGPT, Gemini…'},{id:'mj',ar:'Midjourney',en:'--ar, --no'},{id:'leo',ar:'Leonardo',en:'Negative field'},{id:'sd',ar:'Stable Diffusion',en:'Negative + size'}];
+const G=[
+{k:'w',ar:'الطقس',en:'Weather',items:W},
+{k:'t',ar:'وقت اليوم',en:'Time of day',items:T},
+{k:'s',ar:'زاوية الشمس والظلال',en:'Sun angle and shadows',items:S},
+{k:'m',ar:'الخامات',en:'Materials',items:M,multi:1},
+{k:'c',ar:'اللقطة والكاميرا',en:'Shot and camera',items:C},
+{k:'st',ar:'أسلوب الرندر',en:'Render style',items:ST},
+{k:'x',ar:'المحيط',en:'Context',items:X},
+{k:'p',ar:'الناس والعربيات',en:'People and cars',items:P}];
+const OG=[{k:'ar',ar:'نسبة الأبعاد',en:'Aspect ratio',items:AR},{k:'tl',ar:'البرنامج',en:'Target tool',items:TL,req:1}];
+const ALL=[...G,...OG];
+const DEF={w:'partly',t:'golden',s:'side',m:['caststone','glass'],c:'eye',st:'photo',x:'campus',p:'people',ar:'16:9',tl:'general'};
+const sel=JSON.parse(JSON.stringify(DEF));
+const fix=()=>{if(!Array.isArray(sel.m))sel.m=[];if(!sel.tl)sel.tl='general'};
 try{const v=JSON.parse(localStorage.getItem('pb-sel')||'null');if(v)Object.assign(sel,v)}catch(e){}
-if(!Array.isArray(sel.m))sel.m=[];
-const find=(g,id)=>G.find(x=>x.k===g).items.find(x=>x.id===id);
+try{const n=localStorage.getItem('pb-neg');if(n!==null)$('neg').checked=n==='1'}catch(e){}
+fix();
+const find=(g,id)=>ALL.find(x=>x.k===g).items.find(x=>x.id===id);
+const grpHTML=g=>`<div class="grp"><h2>${g.ar}<small>${g.en}</small></h2>${g.multi?'<p class="hint">تقدر تختار أكتر من خامة · You can pick more than one</p>':''}<div class="btns">${g.items.map(o=>`<button type="button" class="opt" data-g="${g.k}" data-id="${o.id}" aria-pressed="false"><b>${o.ar}</b><span>${o.en}</span></button>`).join('')}</div></div>`;
+$('groups').innerHTML=G.map(grpHTML).join('');
+$('out-groups').innerHTML=OG.map(grpHTML).join('');
 
-$('groups').innerHTML=G.map(g=>`<div class="grp"><h2>${g.ar}<small>${g.en}</small></h2>${g.multi?'<p class="hint">تقدر تختار أكتر من خامة · You can pick more than one</p>':''}<div class="btns">${g.items.map(o=>`<button type="button" class="opt" data-g="${g.k}" data-id="${o.id}" aria-pressed="false"><b>${o.ar}</b><span>${o.en}</span></button>`).join('')}</div></div>`).join('');
-
-const lead={ar:s=>'رندر معماري واقعي يُظهر '+(s||'مبنى معاصر'),en:s=>'Photorealistic architectural render of '+(s||'a contemporary building'),fr:s=>'Rendu architectural photoréaliste : '+(s||'un bâtiment contemporain')};
-const tail={ar:'تفاصيل عالية، خامات دقيقة، إضاءة واقعية، تصوير معماري احترافي',en:'high detail, accurate materials, realistic global illumination, professional architectural photography',fr:"haut niveau de détail, matériaux fidèles, illumination globale réaliste, photographie d'architecture professionnelle"};
 const key={ar:'pa',en:'pe',fr:'pf'};
-function prompt(l){
-  const s=$('subj').value.trim();
-  const parts=[lead[l](s)];
+const gen={ar:'مبنى معاصر',en:'a contemporary building',fr:'un bâtiment contemporain'};
+const defLead={ar:'رندر معماري يُظهر',en:'Architectural render of',fr:'Rendu architectural :'};
+const tail={ar:'تفاصيل عالية، نِسَب دقيقة',en:'high detail, accurate proportions',fr:'haut niveau de détail, proportions justes'};
+const NEG={ar:'تشوه في الخطوط والمنظور، مباني معوجة، نصوص أو كتابة، علامة مائية، لوجو، صورة مهزوزة، دقة قليلة، ألوان مبالغ فيها، ناس مشوهين',
+ en:'distorted geometry, warped perspective, bent lines, text, lettering, watermark, logo, blurry, low resolution, oversaturated colours, deformed people',
+ fr:'géométrie déformée, perspective faussée, lignes tordues, texte, lettrage, filigrane, logo, flou, basse résolution, couleurs saturées, personnages déformés'};
+const sep=l=>l==='ar'?'، ':', ';
+function body(l){
+  const s=$('subj').value.trim()||gen[l];
+  const st=sel.st&&find('st',sel.st);
+  const lead=st?st[{ar:'la',en:'le',fr:'lf'}[l]]:defLead[l];
+  const parts=[lead+' '+s];
   const ms=sel.m.map(id=>find('m',id)).filter(Boolean).map(o=>o[key[l]]);
-  if(ms.length)parts.push({ar:'بخامات ',en:'with ',fr:'avec '}[l]+(ms.length>1?ms.slice(0,-1).join(l==='ar'?'، ':', ')+{ar:' و',en:' and ',fr:' et '}[l]+ms[ms.length-1]:ms[0]));
-  ['w','t','s'].forEach(g=>{const o=sel[g]&&find(g,sel[g]);if(o)parts.push(o[key[l]])});
+  if(ms.length)parts.push({ar:'بخامات ',en:'with ',fr:'avec '}[l]+(ms.length>1?ms.slice(0,-1).join(sep(l))+{ar:' و',en:' and ',fr:' et '}[l]+ms[ms.length-1]:ms[0]));
+  ['x','p','w','t','s','c'].forEach(g=>{const o=sel[g]&&find(g,sel[g]);if(o)parts.push(o[key[l]])});
+  if(st)parts.push(st[{ar:'ta',en:'te',fr:'tf'}[l]]);
   parts.push(tail[l]);
-  return parts.join(l==='ar'?'، ':', ')+'.';
+  return parts.join(sep(l));
 }
+function prompt(l){
+  const b=body(l),r=sel.ar,n=$('neg').checked,tl=sel.tl;
+  if(tl==='mj')return b+(r?' --ar '+r:'')+(n?' --no '+NEG[l]:'');
+  const lab={ar:['برومبت سلبي: ','نسبة الأبعاد: ',' (اختارها من إعدادات الصورة)','المقاس: '],en:['Negative prompt: ','Aspect ratio: ',' (set it in the image settings)','Size: '],fr:['Prompt négatif : ','Format : ',' (à régler dans les paramètres)','Taille : ']}[l];
+  if(tl==='leo')return b+'.'+(n?'\n\n'+lab[0]+NEG[l]:'')+(r?'\n'+lab[1]+r+lab[2]:'');
+  if(tl==='sd')return b+'.'+(n?'\n\n'+lab[0]+NEG[l]:'')+(r?'\n'+lab[3]+SZ[r]+' ('+r+')':'');
+  return b+'.'+(r?{ar:' نسبة الأبعاد '+r+'.',en:' Aspect ratio '+r+'.',fr:' Format '+r+'.'}[l]:'')+(n?{ar:' تجنّب: ',en:' Avoid: ',fr:' À éviter : '}[l]+NEG[l]+'.':'');
+}
+const HINT={general:'البرومبت مكتوب كجملة عادية، ينفع في ChatGPT وGemini وCopilot وأي أداة بتفهم الكلام العادي.',
+ mj:'متظبط لـ Midjourney: النسبة بـ --ar والحاجات المرفوضة بـ --no في آخر البرومبت.',
+ leo:'متظبط لـ Leonardo: انسخ البرومبت في الخانة الأساسية، وسطر Negative prompt في خانته، واختار النسبة من الإعدادات.',
+ sd:'متظبط لـ Stable Diffusion: البرومبت في الخانة الأساسية، وسطر Negative prompt في خانته، والمقاس المقترح للـ SDXL.'};
 
 // preview
 const TP={dawn:{a:-3,x:.2,top:'#2c3e66',bot:'#d3b9c6',li:.6},sunrise:{a:6,x:.15,top:'#4a6fa5',bot:'#f6b26b',li:.2},morning:{a:30,x:.25,top:'#3f86d6',bot:'#cfe6f7'},noon:{a:78,x:.5,top:'#2a78d4',bot:'#bfe0fa'},afternoon:{a:40,x:.72,top:'#4b8ad0',bot:'#eadcbd'},golden:{a:12,x:.8,top:'#5a7fb5',bot:'#f7c27a'},sunset:{a:3,x:.86,top:'#3b4a7a',bot:'#f08a5d',li:.4},blue:{a:-6,x:.86,top:'#0f2350',bot:'#3a5fa0',li:1},night:{a:-30,x:.72,top:'#050b1a',bot:'#13213d',li:1,moon:1}};
-const DEF={a:40,x:.7,top:'#4b8ad0',bot:'#dbe7f0'};
+const TDEF={a:40,x:.7,top:'#4b8ad0',bot:'#dbe7f0'};
 const WP={clear:{},partly:{c:.45},overcast:{c:1,dim:.3,hide:1},haze:{fog:.25,dust:.15},sandstorm:{dust:.65,hide:1},rain:{c:1,rain:1,wet:1,dim:.4,hide:1},afterrain:{c:.5,wet:1},fog:{fog:.75,hide:1},snow:{c:.9,snow:1,hide:1,dim:.2},storm:{c:1,rain:1,wet:1,dim:.6,hide:1,bolt:1}};
+const FIL={sketch:'grayscale(1) contrast(1.35) brightness(1.08)',water:'saturate(.75) contrast(.9) brightness(1.05)',model:'grayscale(.85) sepia(.25) brightness(1.08)',cine:'contrast(1.15) saturate(1.2)'};
 const mix=(a,b,f)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*f).toString(16).padStart(2,'0')).join('')};
 const rnd=n=>{let s=7;return Array.from({length:n},()=>{s=(s*9301+49297)%233280;return s/233280})};
 const R=rnd(120);
+function person(x,y,c){return `<g fill="${c}"><circle cx="${x}" cy="${y-17}" r="3.2"/><rect x="${x-3}" y="${y-13}" width="6" height="13" rx="2"/></g>`}
+function car(x,y,c){return `<g><rect x="${x}" y="${y-11}" width="38" height="9" rx="3" fill="${c}"/><rect x="${x+8}" y="${y-17}" width="20" height="7" rx="2" fill="${c}"/><circle cx="${x+9}" cy="${y-2}" r="3" fill="#222"/><circle cx="${x+29}" cy="${y-2}" r="3" fill="#222"/></g>`}
+function palm(x,H){return `<g><path d="M${x} ${H}q-2 -30 2 -52" stroke="#6b4f33" stroke-width="4" fill="none"/>${[-60,-25,10,45].map(a=>`<path d="M${x+2} ${H-52}q${Math.cos(a*Math.PI/180)*14} ${-8+Math.sin(a*Math.PI/180)*6} ${Math.cos(a*Math.PI/180)*26} ${6+Math.sin(a*Math.PI/180)*10}" stroke="#3f6b3a" stroke-width="4" fill="none"/>`).join('')}</g>`}
+function tree(x,H,r){return `<g><rect x="${x-2}" y="${H-20}" width="4" height="20" fill="#5b4430"/><circle cx="${x}" cy="${H-26}" r="${r}" fill="#4f7d43"/></g>`}
 function draw(){
-  const t=TP[sel.t]||DEF, w=WP[sel.w]||{}, sn=sel.s||'';
+  const t=TP[sel.t]||TDEF, w=WP[sel.w]||{}, sn=sel.s||'';
   let alt=t.a, sx=t.x;
   if(alt>0){if(sn==='low')alt=15;if(sn==='mid')alt=45;if(sn==='high')alt=80}
   if(sn==='side')sx=sx<.5?.1:.9;
@@ -210,15 +299,20 @@ function draw(){
   if(sunShow&&sn==='back')o+=`<circle cx="${px}" cy="${Math.min(sy,150)}" r="110" fill="url(#glow)"/><circle cx="${px}" cy="${Math.min(sy,150)}" r="17" fill="#fff4cf"/>`;
   if(w.c){const n=Math.round(3+w.c*7),col=w.dim>.45?'#5b636e':w.dim?'#c3c9d0':'#ffffff';for(let i=0;i<n;i++){const cx=R[i*3]*600,cy=25+R[i*3+1]*110,s=.7+R[i*3+2]*.9;o+=`<g opacity="${.6+w.c*.35}" fill="${col}"><ellipse cx="${cx}" cy="${cy}" rx="${46*s}" ry="${15*s}"/><ellipse cx="${cx-22*s}" cy="${cy+4}" rx="${28*s}" ry="${12*s}"/><ellipse cx="${cx+20*s}" cy="${cy-7*s}" rx="${30*s}" ry="${16*s}"/></g>`}}
   if(w.bolt)o+=`<path d="M120 30 L102 92 L120 92 L96 160" fill="none" stroke="#fff6b0" stroke-width="3"/>`;
+  // background context
+  const x=sel.x, far=day?mix(t.bot,'#7a8592',.45):mix(t.top,'#000000',.3);
+  if(x==='city'||x==='egypt'){[[20,150,60],[85,120,50],[480,130,55],[540,165,50],[140,175,40]].forEach(([bx,by,bw])=>{o+=`<rect x="${bx}" y="${by}" width="${bw}" height="${H-by}" fill="${far}"/>`})}
+  if(x==='desert')o+=`<path d="M0 ${H}Q90 205 190 ${H-8}T420 ${H-10}T600 ${H-4}V${H}Z" fill="${day?'#d9b27a':'#3b3326'}"/>`;
+  if(x==='coast')o+=`<rect y="${H-14}" width="600" height="14" fill="${day?'#3f86b8':'#1a2b44'}"/>`;
+  if(x==='campus')o+=`<rect x="30" y="185" width="120" height="65" fill="${far}"/><rect x="490" y="195" width="100" height="55" fill="${far}"/>`;
   // ground
-  const gcol=w.snow?'#eef1f4':w.wet?'#4c535b':!day?'#1d232c':w.dust?'#b58a5a':'#9a978f';
+  const gcol=w.snow?'#eef1f4':w.wet?'#4c535b':!day?'#1d232c':(w.dust||x==='desert')?'#c39a66':x==='park'?'#6f9a52':x==='coast'?'#d8c39a':'#9a978f';
   o+=`<rect y="${H}" width="600" height="90" fill="${gcol}"/>`;
-  // shadow
   if(shadowOn){const len=Math.min(260,46/Math.tan(alt*Math.PI/180)),op=hard?.42:.24,f=hard?'':' filter="url(#bl)"';
     if(sn==='back')o+=`<polygon points="190,${H} 470,${H} ${490+len*.15},${H+Math.min(85,len*.35)} ${170-len*.15},${H+Math.min(85,len*.35)}" fill="#000" opacity="${op}"${f}/>`;
     else{const d=sx<.5?1:-1,b0=d>0?470:190,b1=d>0?190:470;o+=`<polygon points="${b1},${H} ${b0},${H} ${b0+d*len},${H+22} ${b1+d*len*.6},${H+22}" fill="#000" opacity="${op}"${f}/>`}}
   // building
-  const mc=(sel.m.length&&find('m',sel.m[0]))?find('m',sel.m[0]).c:'#cfcac0';
+  const mo=sel.m.length&&find('m',sel.m[0]),mc=mo?mo.c:'#cfcac0';
   const lit=!day?mix(mc,'#1a2030',.8):front?mix(mc,'#ffffff',.15):sn==='back'?mix(mc,'#3a404c',.6):mc, shade=!day?mix(mc,'#141a24',.85):front?mix(mc,'#000000',.08):sn==='back'?mix(mc,'#2e333d',.7):mix(mc,'#3f4550',.45);
   const leftLit=sx<.5;
   o+=`<rect x="190" y="110" width="200" height="140" fill="${leftLit||front?lit:shade}"/><rect x="390" y="165" width="80" height="85" fill="${!leftLit||front?lit:shade}"/>`;
@@ -226,33 +320,44 @@ function draw(){
   if(sn==='back'&&day&&!w.hide)o+=`<path d="M190 250 V110 H390 V165 H470 V250" fill="none" stroke="#fff1c4" stroke-width="3"/>`;
   if(w.snow)o+=`<rect x="186" y="104" width="208" height="8" rx="3" fill="#fff"/><rect x="386" y="159" width="88" height="8" rx="3" fill="#fff"/>`;
   const li=t.li||0;
-  for(let r=0;r<4;r++)for(let c=0;c<6;c++){const x=204+c*31,y=124+r*31;o+=`<rect x="${x}" y="${y}" width="20" height="18" fill="${li&&R[r*6+c]<.75+li*.2?'#ffd27a':'#9fb6cf'}" opacity="${li?.95:.8}"/>`}
+  for(let r=0;r<4;r++)for(let c=0;c<6;c++){const wx=204+c*31,wy=124+r*31;o+=`<rect x="${wx}" y="${wy}" width="20" height="18" fill="${li&&R[r*6+c]<.75+li*.2?'#ffd27a':'#9fb6cf'}" opacity="${li?.95:.8}"/>`}
   for(let r=0;r<2;r++)for(let c=0;c<2;c++)o+=`<rect x="${404+c*30}" y="${180+r*30}" width="20" height="18" fill="${li?'#ffd27a':'#9fb6cf'}" opacity="${li?.9:.8}"/>`;
-  // wet reflection
   if(w.wet)o+=`<g opacity=".22" transform="translate(0 ${2*H}) scale(1 -1)"><rect x="190" y="190" width="200" height="60" fill="${li?'#ffd27a':lit}"/><rect x="390" y="215" width="80" height="35" fill="${lit}"/></g><ellipse cx="120" cy="300" rx="60" ry="6" fill="#9fb6cf" opacity=".35"/><ellipse cx="520" cy="285" rx="45" ry="5" fill="#9fb6cf" opacity=".35"/>`;
-  // atmosphere
+  // foreground context
+  if(x==='egypt'){o+=palm(130,H)+palm(510,H);o+=`<rect x="20" y="${H-24}" width="60" height="24" fill="${day?'#c9895a':'#3a2c22'}"/><rect x="26" y="${H-20}" width="48" height="6" fill="#e0b04a"/>`}
+  if(x==='park'||x==='campus'){o+=tree(110,H,18)+tree(150,H,13)+tree(530,H,17)}
+  if(x==='desert')o+=palm(545,H);
+  const pc=day?'#2b3340':'#0b0f15';
+  if(sel.p==='both'||sel.p==='people'){o+=person(240,300,pc)+person(255,302,pc)+person(420,292,pc)+person(560,310,pc)}
+  if(sel.p==='both'||sel.p==='cars'){o+=car(40,325,'#b23a3a')+car(330,328,'#e8e8e8')+car(500,330,'#2f5d8a')}
   if(w.dust)o+=`<rect width="600" height="340" fill="#d08a3c" opacity="${w.dust}"/>`;
   if(w.fog)o+=`<rect width="600" height="340" fill="url(#fg)" opacity="${w.fog}"/>`;
-  if(w.rain){let p='';for(let i=0;i<70;i++){const x=R[i]*620,y=R[(i+30)%120]*320;p+=`M${x} ${y}l-6 18`}o+=`<path d="${p}" stroke="#cfe0ee" stroke-width="1.3" opacity=".7"/>`}
+  if(w.rain){let p='';for(let i=0;i<70;i++){const rx=R[i]*620,ry=R[(i+30)%120]*320;p+=`M${rx} ${ry}l-6 18`}o+=`<path d="${p}" stroke="#cfe0ee" stroke-width="1.3" opacity=".7"/>`}
   if(w.snow)for(let i=0;i<70;i++)o+=`<circle cx="${R[i]*600}" cy="${R[(i+50)%120]*330}" r="${R[(i+7)%120]>.6?2.2:1.4}" fill="#fff"/>`;
-  $('sky').innerHTML=o;
+  const svg=$('sky');svg.innerHTML=o;svg.style.filter=FIL[sel.st]||'';
 }
-
+function summary(){
+  return G.filter(g=>g.k!=='m').map(g=>{const o=sel[g.k]&&find(g.k,sel[g.k]);return o?o.ar:''}).filter(Boolean)
+    .concat(sel.m.map(id=>find('m',id).ar)).join('، ');
+}
+function save(){try{localStorage.setItem('pb-sel',JSON.stringify(sel));localStorage.setItem('pb-neg',$('neg').checked?'1':'0')}catch(e){}}
 function render(){
   document.querySelectorAll('.opt').forEach(b=>{const g=b.dataset.g,on=g==='m'?sel.m.includes(b.dataset.id):sel[g]===b.dataset.id;b.setAttribute('aria-pressed',on?'true':'false')});
   ['ar','en','fr'].forEach(l=>{$('o-'+l).textContent=prompt(l)});
-  const names=['w','t','s'].map(g=>{const o=sel[g]&&find(g,sel[g]);return o?o.ar:'—'});
-  names.push(sel.m.length?sel.m.map(id=>find('m',id).ar).join('، '):'—');
-  $('chosen').textContent='اختيارك: '+names.join(' · ');
-  draw();
-  try{localStorage.setItem('pb-sel',JSON.stringify(sel))}catch(e){}
+  $('chosen').textContent='اختيارك: '+(summary()||'—');
+  $('tool-hint').textContent=HINT[sel.tl]||HINT.general;
+  draw();save();
 }
-
-$('groups').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.dataset.g,id=b.dataset.id;if(g==='m')sel.m=sel.m.includes(id)?sel.m.filter(x=>x!==id):[...sel.m,id];else sel[g]=sel[g]===id?'':id;render()});
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.dataset.g,id=b.dataset.id;
+  if(g==='m')sel.m=sel.m.includes(id)?sel.m.filter(v=>v!==id):[...sel.m,id];
+  else if(g==='tl')sel.tl=id;
+  else sel[g]=sel[g]===id?'':id;
+  render()});
 $('subj').addEventListener('input',render);
+$('neg').addEventListener('change',render);
 const pick=a=>a[Math.floor(Math.random()*a.length)].id;
-$('rand').addEventListener('click',()=>{sel.w=pick(W);sel.t=pick(T);sel.s=pick(S);const a=pick(M);let b=pick(M);sel.m=Math.random()<.5||a===b?[a]:[a,b];render()});
-$('clear').addEventListener('click',()=>{sel.w=sel.t=sel.s='';sel.m=[];render()});
+$('rand').addEventListener('click',()=>{['w','t','s','c','st','x','p'].forEach(k=>{sel[k]=pick(G.find(g=>g.k===k).items)});const a=pick(M),b=pick(M);sel.m=Math.random()<.5||a===b?[a]:[a,b];render()});
+$('clear').addEventListener('click',()=>{['w','t','s','c','st','x','p','ar'].forEach(k=>{sel[k]=''});sel.m=[];render()});
 
 function flash(id,msg){const el=$(id);el.textContent=msg;setTimeout(()=>{el.textContent=''},1800)}
 async function copyText(txt,id,el){
@@ -261,6 +366,26 @@ async function copyText(txt,id,el){
 }
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.l;copyText($('o-'+l).textContent,'ok-'+l,$('o-'+l))}));
 $('all').addEventListener('click',()=>copyText(['ar','en','fr'].map(l=>$('o-'+l).textContent).join('\n\n'),'ok-all',null));
+
+// favourites
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem('pb-fav')||'[]');if(!Array.isArray(favs))favs=[]}catch(e){favs=[]}
+const keepFavs=()=>{try{localStorage.setItem('pb-fav',JSON.stringify(favs))}catch(e){}};
+function drawFavs(){
+  $('favs').innerHTML=favs.map((f,i)=>`<li><span><b>${esc(f.subj||'بدون اسم مبنى')}</b><small>${esc(f.label)} · ${esc(f.at)}</small></span><button class="tool" type="button" data-fav="load" data-i="${i}">استرجاع</button><button class="tool" type="button" data-fav="copy" data-i="${i}">نسخ الإنجليزي</button><button class="tool" type="button" data-fav="del" data-i="${i}">حذف</button></li>`).join('');
+  $('favs-empty').style.display=favs.length?'none':'';
+}
+$('save').addEventListener('click',()=>{
+  const d=new Date(),at=d.toLocaleDateString('ar-EG')+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+  favs.unshift({at,subj:$('subj').value.trim(),label:summary(),sel:JSON.parse(JSON.stringify(sel)),neg:$('neg').checked,en:prompt('en')});
+  favs=favs.slice(0,40);keepFavs();drawFavs();flash('ok-all','اتحفظ في المفضلة ✓');
+});
+$('favs').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const i=+b.dataset.i,f=favs[i];if(!f)return;
+  if(b.dataset.fav==='load'){Object.assign(sel,DEF,f.sel);fix();$('subj').value=f.subj||'';$('neg').checked=f.neg!==false;render();scrollTo({top:0,behavior:'smooth'})}
+  if(b.dataset.fav==='copy')copyText(f.en||'','ok-all',null);
+  if(b.dataset.fav==='del'){favs.splice(i,1);keepFavs();drawFavs()}
+});
+drawFavs();
 
 render();
 }
