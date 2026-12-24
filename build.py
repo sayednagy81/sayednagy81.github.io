@@ -883,6 +883,8 @@ def home_tools():
               {"en": "Thermal insulation of walls, with a materials table", "ar": "العزل الحراري للحوائط مع جدول خصائص المواد"}),
              ("tools/sun-path/", "☀", "#a35a10", {"en": "Sun path and shadow calculator", "ar": "حاسبة مسار الشمس والظلال"},
               {"en": "Solar angles and shadow length for any place and time", "ar": "زوايا الشمس وطول الظل لأي مكان ووقت"}),
+             ("tools/shading-devices/", "◪", "#176a83", {"en": "Shading device designer", "ar": "مصمم كاسرات الشمس"},
+              {"en": "Overhangs and fins per facade from an EPW climate file", "ar": "كاسرات أفقية ورأسية لكل واجهة من ملف مناخ EPW"}),
              ("tools/waffle-slab/", "▦", "#00627c", {"en": "Waffle Slab Calculator", "ar": "حاسبة البلاطة الوافل"},
               {"en": "Mould layout, concrete quantities, plan and sections", "ar": "توزيع القوالب وحصر الخرسانة وعرض المسقط والقطاعات"}),
              ("tools/paneled-beam/", "#", "#2f5d50", {"en": "Paneled beam calculator", "ar": "حاسبة الكمرات المتقاطعة"},
@@ -1780,6 +1782,92 @@ def build_sunpath_page(profile):
     return url
 
 
+SHADING_FAQ = [
+    ({"en": "What does the tool calculate?", "ar": "ماذا تحسب الأداة؟"},
+     {"en": "For each facade of your building plan it computes the sun's horizontal and vertical shadow angles (HSA and VSA) from an EPW weather file, finds when the sun is unwanted (overheated hours) and recommends the smallest overhang, vertical fins or egg-crate that blocks most of that sun while keeping winter sun.",
+      "ar": "لكل واجهة من مسقط المبنى تحسب الأداة زاويتي الظل الأفقية والرأسية (HSA وVSA) اعتمادًا على ملف طقس EPW، وتحدد الساعات التي لا نريد فيها الشمس (ساعات الحرارة الزائدة)، ثم توصي بأصغر كاسر أفقي أو رأسي أو شبكي يمنع معظم هذه الشمس مع الإبقاء على شمس الشتاء."}),
+    ({"en": "Where do I get an EPW file for an Egyptian city?", "ar": "من أين أحصل على ملف EPW لمدينة مصرية؟"},
+     {"en": "Typical-year EPW files for Cairo, Alexandria, Aswan and other Egyptian stations are published free at climate.onebuilding.org (and by the US Department of Energy at energyplus.net/weather). The tool does not bundle weather data; you upload the file and it never leaves your browser.",
+      "ar": "تتوفر ملفات EPW لسنة نموذجية للقاهرة والإسكندرية وأسوان ومحطات مصرية أخرى مجانًا على climate.onebuilding.org (وعلى energyplus.net/weather). لا تتضمن الأداة بيانات طقس، وإنما ترفع الملف ولا يغادر متصفحك."}),
+    ({"en": "How is the overheated period decided?", "ar": "كيف تُحدد فترة الحرارة الزائدة؟"},
+     {"en": "By default an hour is overheated when the dry-bulb temperature exceeds 26 °C during occupied hours (8–16 h, July and August excluded as school holidays). You can switch to an adaptive-comfort limit or edit the threshold, hours and months. These defaults are design assumptions, not values from the Egyptian code.",
+      "ar": "افتراضيًا تُعد الساعة حارة إذا تجاوزت درجة حرارة الهواء 26 °م خلال ساعات الاستخدام (8–16، مع استبعاد يوليو وأغسطس كعطلة دراسية). يمكنك التحويل إلى حد الراحة التكيفي أو تعديل الحد والساعات والأشهر. هذه القيم افتراضات تصميمية وليست قيمًا من الكود المصري."}),
+    ({"en": "Does the floor level matter?", "ar": "هل يؤثر الدور على النتيجة؟"},
+     {"en": "Sun angles are the same on every floor. Floors differ only through obstructions such as an opposite building or trees, which you can enter as a height and distance. The tool can design for a chosen floor or for the most exposed one.",
+      "ar": "زوايا الشمس واحدة في كل الأدوار، وتختلف الأدوار فقط بسبب العوائق مثل مبنى مقابل أو أشجار، ويمكنك إدخالها كارتفاع ومسافة. يمكن التصميم لدور محدد أو للدور الأكثر تعرضًا."}),
+    ({"en": "How accurate is it?", "ar": "ما دقة الأداة؟"},
+     {"en": "The solar position algorithm matches NREL SPA within about 0.01° in altitude and 0.03° in azimuth. Device sizing is a preliminary design aid: it uses direct beam sun only and models devices as simple planes, so verify the final design with a full simulation.",
+      "ar": "خوارزمية موضع الشمس تطابق NREL SPA بفارق نحو 0.01° في الارتفاع و0.03° في السمت. أما تحديد أبعاد الكاسرات فهو أداة تصميم مبدئي: تستخدم الإشعاع المباشر فقط وتنمذج الكاسرات كمستويات بسيطة، فتحقق من التصميم النهائي بمحاكاة كاملة."}),
+]
+
+
+def shading_share_card(profile):
+    return f"""<!doctype html><html><head><meta charset="utf-8"><link href="{FONTS}" rel="stylesheet"><style>
+*{{box-sizing:border-box;margin:0}}html,body{{width:1200px;height:630px;overflow:hidden}}
+body{{font-family:"IBM Plex Sans Arabic","Segoe UI",Arial,sans-serif;background:#13294b;color:#fff;padding:56px 64px;display:flex;gap:40px;align-items:center;
+background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px}}
+.txt{{flex:1}}h1{{font-family:"Source Serif 4",Georgia,serif;font-size:54px;line-height:1.1}}
+.ar{{font-family:"Noto Naskh Arabic",serif;font-size:46px;direction:rtl;margin-top:18px;color:#f3ecdb}}
+p{{font-size:24px;margin-top:22px;color:#dfe5ef}}.u{{color:#d2b06a;font-weight:700}}.foot{{margin-top:30px;font-size:20px;color:#d2b06a}}
+svg{{width:380px;height:340px}}.w{{fill:#8ea3bd}}.o{{fill:#d2b06a}}.g{{stroke:#fff;stroke-width:6}}.r{{stroke:#d2b06a;stroke-width:4;stroke-dasharray:8 8}}
+</style></head><body><div class="txt"><h1>Shading Device Designer</h1><div class="ar">مصمم كاسرات الشمس</div>
+<p>Overhangs · fins · egg-crate · <span class="u">per facade</span> · EPW climate</p>
+<div class="foot">{esc(profile.get("site_url", "").replace("https://", ""))}/tools/shading-devices/</div></div>
+<svg viewBox="0 0 380 340"><rect class="w" x="60" y="10" width="40" height="110"/><rect class="w" x="60" y="230" width="40" height="100"/><path class="g" d="M70 120V230"/>
+<rect class="o" x="60" y="112" width="190" height="14"/><path class="r" d="M250 119L66 220"/><path class="r" d="M250 119L66 160"/></svg></body></html>"""
+
+
+def build_shading_page(profile):
+    site = profile.get("site_url", "").rstrip("/")
+    name_en = pick(profile["name"], "en")
+    base = "../../"
+    url = site + "/tools/shading-devices/"
+    image = render_share_card(profile, "shading-devices", shading_share_card(profile))
+    panels = (ROOT / "tools" / "shading-devices-src" / "panels.html").read_text(encoding="utf-8")
+    intro = {"en": "Design horizontal and vertical sun-shading devices for educational buildings in Egypt. Enter the building plan (a ready-made shape or corner coordinates), the floor and your city's EPW climate file, and get the horizontal and vertical shadow angles, the recommended overhang, fin or egg-crate size for each facade, a shading mask on the sun-path chart, large-scale plan and section drawings of the window, and a printable bilingual report.",
+             "ar": "صمّم الكاسرات الأفقية والرأسية للمباني التعليمية في مصر. أدخل مسقط المبنى (شكلًا جاهزًا أو إحداثيات الأركان) والدور وملف مناخ مدينتك EPW، فتحصل على زوايا الظل الأفقية والرأسية، ومقاس الكاسر الأفقي أو الرأسي أو الشبكي الموصى به لكل واجهة، وقناع التظليل على مخطط مسار الشمس، ورسومات مسقط وقطاع بمقياس كبير للشباك، وتقريرًا مطبوعًا بالعربية والإنجليزية."}
+    related = [
+        (f"{base}tools/sun-path/", {"en": "Sun path and shadow calculator", "ar": "حاسبة مسار الشمس والظلال"}),
+        (f"{base}tools/u-value/", {"en": "Wall U-value and thermal insulation calculator", "ar": "حاسبة معامل U والعزل الحراري للحوائط"}),
+        (f"{base}articles/", {"en": "Articles on sustainable architecture", "ar": "مقالات في العمارة المستدامة"}),
+    ]
+    rel = "".join(f'<li><a href="{h}">{bi(t)}</a></li>' for h, t in related)
+    body = f"""
+<main>
+{tool_hero(base, {"en": "Shading Device Designer for Educational Buildings", "ar": "مصمم كاسرات الشمس للمباني التعليمية"})}
+<section class="wrap"><p class="lead">{bi(intro)}</p>
+  <p class="btn-row"><a class="btn" href="#sd">{bi({"en": "Open the tool", "ar": "افتح الأداة"})}</a>
+  <a class="btn" href="#faq">{bi({"en": "FAQ", "ar": "أسئلة شائعة"})}</a></p></section>
+<section class="wrap" id="sd">
+{panels}
+</section>
+{faq_section(SHADING_FAQ, {"en": "Frequently asked questions about shading devices", "ar": "أسئلة شائعة عن كاسرات الشمس"})}
+<section class="wrap"><h2>{bi({"en": "Related", "ar": "روابط ذات صلة"})}</h2><ul class="uv-related">{rel}</ul></section>
+</main>
+<div id="report"></div>"""
+    author = {"@type": "Person", "name": name_en, "url": site + "/", "jobTitle": pick(profile.get("title", ""), "en")}
+    app = {"@type": "WebApplication", "name": "Shading device designer", "alternateName": "مصمم كاسرات الشمس", "url": url,
+           "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+           "inLanguage": ["en", "ar"], "description": intro["en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+           "author": author, "featureList": ["Horizontal and vertical shadow angles (HSA, VSA)", "Overhang, fin and egg-crate sizing per facade",
+                                             "Shading mask on the sun-path chart", "Plan and section of the window with the device", "Bilingual printable report"]}
+    if image:
+        app["image"] = image
+    ld = {"@context": "https://schema.org", "@graph": [app, faq_ld(SHADING_FAQ), {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": site + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": site + "/tools/"},
+        {"@type": "ListItem", "position": 3, "name": "Shading device designer", "item": url}]}]}
+    head = (f'<link rel="stylesheet" href="{base}static/shade.css"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+            + "".join(f'<script src="{base}static/{f}.js" defer></script>' for f in ("shade-solar", "shade-core", "shade-epw", "shade-app")))
+    desc = ("Free shading device designer: horizontal and vertical shadow angles, overhang, fin and egg-crate sizes per facade from an EPW climate file, "
+            "with plan and section drawings. | مصمم مجاني لكاسرات الشمس الأفقية والرأسية لكل واجهة من ملف مناخ EPW مع رسومات المسقط والقطاع.")
+    kws = ["shading device design", "overhang calculator", "vertical fins", "horizontal shadow angle", "vertical shadow angle", "HSA VSA", "brise soleil",
+           "solar shading Egypt", "school building shading", "EPW climate file", "sun path shading mask",
+           "كاسرات الشمس", "كاسر أفقي", "كاسر رأسي", "زاوية الظل الأفقية", "زاوية الظل الرأسية", "تظليل المباني التعليمية", "ملف مناخ EPW", "قناع التظليل"]
+    write_page("tools/shading-devices", layout(profile, "Shading Device Designer | مصمم كاسرات الشمس", desc, body, base, url, head, image, "tools", kws))
+    return url
+
+
 def build_tools(profile):
     if "tools" not in [k for k, _ in NAV]:
         return []
@@ -1794,6 +1882,7 @@ def build_tools(profile):
     wf_url = site + "/tools/waffle-slab/Waffle_Slab_Calculator_EN.html"  # written by tools/make_waffle_pages.py
     ae_url = site + "/tools/arid-envelope/"  # static app built from tools/arid-envelope-src (Vite), copied from root/tools/arid-envelope/
     p_url = build_sunpath_page(profile)
+    sd_url = build_shading_page(profile)
     wall = ('<span class="tool-art tool-wall" aria-hidden="true"><i style="background:#cfc8bb;flex:2"></i><i style="background:#b5583a;flex:12"></i>'
             '<i style="background:#9cc7e8;flex:5"></i><i style="background:#b5583a;flex:12"></i><i style="background:#cfc8bb;flex:2"></i></span>')
     stair = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M6 94H94" class="ta-floor"/>'
@@ -1808,6 +1897,8 @@ def build_tools(profile):
               + '</svg></span>')
     envelope = ('<span class="tool-art tool-wall" aria-hidden="true"><i style="background:#cfc8bb;flex:2"></i><i style="background:#e0b36a;flex:5"></i>'
                 '<i style="background:#b5583a;flex:10"></i><i style="background:#9cc7e8;flex:3"></i></span>')
+    shade = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M14 8V36M14 64V92"/><path d="M14 36H70" style="stroke-width:5"/>'
+             '<path d="M70 36L16 62" style="stroke-dasharray:5 4"/></svg></span>')
     tools = [
         *([("arid-envelope/", envelope, {"en": "AridEnvelope: wall economic performance dashboard", "ar": "لوحة الأداء الاقتصادي لحوائط المباني في المناخ الحار الجاف"},
          {"en": "Interactive thermal-economic comparison of 14 exterior wall configurations in Cairo: NPV, payback, Pareto front and sensitivity.",
@@ -1815,6 +1906,9 @@ def build_tools(profile):
         ("sun-path/", sun, {"en": "Sun path and shadow calculator", "ar": "حاسبة مسار الشمس والظلال"},
          {"en": "Solar altitude, azimuth, shadow length and direction for any place and time, with a plan diagram.",
           "ar": "ارتفاع الشمس وسمتها وطول الظل واتجاهه لأي مكان ووقت، مع مخطط في المسقط."}),
+        ("shading-devices/", shade, {"en": "Shading device designer", "ar": "مصمم كاسرات الشمس"},
+         {"en": "Overhangs, fins and egg-crate per facade from an EPW climate file, with HSA/VSA, shading mask, plan and section.",
+          "ar": "كاسرات أفقية ورأسية وشبكية لكل واجهة من ملف مناخ EPW، مع زوايا HSA وVSA وقناع التظليل والمسقط والقطاع."}),
         ("paneled-beam/", beams, {"en": "Paneled beam (crossed beam) calculator", "ar": "حاسبة الكمرات المتقاطعة Paneled Beam"},
          {"en": "Beam grid, slab and beam depths, loads, perimeter column sections, a plan and two movable sections.",
           "ar": "شبكة الكمرات وسمك البلاطة وأعماق الكمرات والأحمال وقطاعات الأعمدة المحيطية، مع مسقط وقطاعين متحركين."}),
@@ -1844,7 +1938,7 @@ def build_tools(profile):
     author = {"@type": "Person", "name": name_en, "url": site + "/"}
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Free tools for architecture students",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u, "name": n} for i, (u, n) in enumerate(
-              ([(ae_url, "AridEnvelope wall economic performance dashboard")] if AE_READY else []) + [(p_url, "Sun path and shadow calculator"), (pb_url, "Paneled beam calculator"), (wf_url, "Waffle slab calculator"), (s_url, "Stair design calculator"), (u_url, "Wall U-value calculator"),
+              ([(ae_url, "AridEnvelope wall economic performance dashboard")] if AE_READY else []) + [(p_url, "Sun path and shadow calculator"), (sd_url, "Shading device designer"), (pb_url, "Paneled beam calculator"), (wf_url, "Waffle slab calculator"), (s_url, "Stair design calculator"), (u_url, "Wall U-value calculator"),
                (u_url + "#materials", "Thermal properties of building materials")])], "author": author}
     head = redirect + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     desc = ("Free sun path, paneled beam, waffle slab, stair design and wall U-value calculators for architecture students, with a table of the thermal "
@@ -1855,7 +1949,7 @@ def build_tools(profile):
            "خصائص مواد البناء", "مواد البناء في مصر", "طلاب العمارة"]
     write_page("tools", layout(profile, f'Free Tools for Architecture Students: Sun Path, Paneled Beam, Waffle Slab, Stair & U-value Calculators | {name_en}', desc,
                                body, "../", site + "/tools/", head, "", "tools", kws))
-    return [site + "/tools/", *([ae_url] if AE_READY else []), p_url, pb_url, pb_url.replace("_EN.html", "_AR.html"), wf_url, wf_url.replace("_EN.html", "_AR.html"), s_url, u_url]
+    return [site + "/tools/", *([ae_url] if AE_READY else []), p_url, sd_url, pb_url, pb_url.replace("_EN.html", "_AR.html"), wf_url, wf_url.replace("_EN.html", "_AR.html"), s_url, u_url]
 
 
 def build_courses(profile):
@@ -1930,6 +2024,9 @@ def write_search_index(profile, papers):
         add("tool", "tools/sun-path/", {"en": "Sun path and shadow calculator", "ar": "حاسبة مسار الشمس والظلال"},
             ["sun", "solar altitude", "azimuth", "shadow length", "orientation", "shading", "شمس", "ظل", "ظلال", "ارتفاع الشمس",
              "سمت", "توجيه المباني", "التظليل"])
+        add("tool", "tools/shading-devices/", {"en": "Shading device designer", "ar": "مصمم كاسرات الشمس"},
+            ["shading", "overhang", "vertical fins", "egg-crate", "brise soleil", "HSA", "VSA", "EPW", "shading mask", "كاسر", "كاسرات الشمس",
+             "كاسر أفقي", "كاسر رأسي", "زاوية الظل", "تظليل", "مباني تعليمية", "مدارس"])
         add("tool", "tools/paneled-beam/Paneled_Beam_Calculator_EN.html", {"en": "Paneled beam (crossed beam) calculator", "ar": "حاسبة الكمرات المتقاطعة Paneled Beam"},
             ["paneled beam", "crossed beam", "grid slab", "beam grid", "slab thickness", "beam depth", "column sizing", "perimeter columns",
              "كمرات متقاطعة", "بلاطة", "شبكة الكمرات", "سمك البلاطة", "عمق الكمرة", "قطاع العمود", "أعمدة", "قاعة"])
