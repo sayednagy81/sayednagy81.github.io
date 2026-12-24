@@ -890,7 +890,9 @@ def home_tools():
              ("tools/paneled-beam/", "#", "#2f5d50", {"en": "Paneled beam calculator", "ar": "حاسبة الكمرات المتقاطعة"},
               {"en": "Beam grid, slab, loads and perimeter columns", "ar": "شبكة الكمرات والبلاطة والأحمال والأعمدة المحيطية"}),
              ("tools/stairs/", "≡", "#a8822f", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
-              {"en": "Risers, treads, flights and a scaled section", "ar": "القوائم والنوائم والقلبات وقطاع بمقياس رسم"})]
+              {"en": "Risers, treads, flights and a scaled section", "ar": "القوائم والنوائم والقلبات وقطاع بمقياس رسم"}),
+             ("tools/render-prompt/", "✦", "#12355b", {"en": "AI render prompt builder", "ar": "منشئ برومبت الرندر بالذكاء الاصطناعي"},
+              {"en": "Weather, time, sun angle and materials in three languages", "ar": "الطقس والوقت وزاوية الشمس والخامات بثلاث لغات"})]
     items = "".join(f'<a class="card pcard" href="{h}"><span class="pbadge" style="background:{c}">{s}</span>'
                     f'<span><b>{bi(t)}</b><small>{bi(d)}</small></span></a>' for h, s, c, t, d in cards)
     course = ('<a class="card pcard" href="courses/thermal-comfort/"><span class="pbadge" style="background:#047857">10</span>'
@@ -1880,6 +1882,7 @@ def build_tools(profile):
     s_url = build_stairs_page(profile)
     pb_url = site + "/tools/paneled-beam/Paneled_Beam_Calculator_EN.html"  # static pages in root/tools/paneled-beam/
     wf_url = site + "/tools/waffle-slab/Waffle_Slab_Calculator_EN.html"  # written by tools/make_waffle_pages.py
+    rp_url = site + "/tools/render-prompt/"  # static page in root/tools/render-prompt/
     ae_url = site + "/tools/arid-envelope/"  # static app built from tools/arid-envelope-src (Vite), copied from root/tools/arid-envelope/
     p_url = build_sunpath_page(profile)
     sd_url = build_shading_page(profile)
@@ -1899,6 +1902,8 @@ def build_tools(profile):
                 '<i style="background:#b5583a;flex:10"></i><i style="background:#9cc7e8;flex:3"></i></span>')
     shade = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M14 8V36M14 64V92"/><path d="M14 36H70" style="stroke-width:5"/>'
              '<path d="M70 36L16 62" style="stroke-dasharray:5 4"/></svg></span>')
+    render = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="72" cy="26" r="9"/>'
+              '<path d="M22 84V44H58V84M58 84V60H78V84"/><path d="M6 84H94" class="ta-floor"/></svg></span>')
     tools = [
         *([("arid-envelope/", envelope, {"en": "AridEnvelope: wall economic performance dashboard", "ar": "لوحة الأداء الاقتصادي لحوائط المباني في المناخ الحار الجاف"},
          {"en": "Interactive thermal-economic comparison of 14 exterior wall configurations in Cairo: NPV, payback, Pareto front and sensitivity.",
@@ -1921,6 +1926,9 @@ def build_tools(profile):
         ("u-value/", wall, {"en": "Wall U-value and thermal insulation calculator", "ar": "حاسبة معامل U والعزل الحراري للحوائط"},
          {"en": "Build a wall layer by layer and see its thermal resistance, U-value, temperature profile and the saving from insulation.",
           "ar": "كوّن الحائط طبقة بطبقة، وشاهد مقاومته الحرارية ومعامل U وتغير الحرارة داخله والتوفير الناتج عن العزل."}),
+        ("render-prompt/", render, {"en": "AI render prompt builder: weather, time and materials", "ar": "منشئ برومبت الرندر المعماري: الطقس والوقت والخامات"},
+         {"en": "Pick weather, time of day, sun angle and facade materials, and copy a ready render prompt in Arabic, English and French.",
+          "ar": "اختر الطقس ووقت اليوم وزاوية الشمس وخامات الواجهة، وانسخ برومبت رندر جاهز بالعربية والإنجليزية والفرنسية."}),
         ("u-value/#materials", table, {"en": "Thermal properties of building materials", "ar": "الخصائص الحرارية لمواد البناء"},
          {"en": "Density, thermal conductivity and thermal resistance of the main building materials in Egypt and the Arab world.",
           "ar": "الكثافة ومعامل التوصيل الحراري والمقاومة الحرارية لأهم مواد البناء في مصر والوطن العربي."}),
@@ -1938,7 +1946,7 @@ def build_tools(profile):
     author = {"@type": "Person", "name": name_en, "url": site + "/"}
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Free tools for architecture students",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u, "name": n} for i, (u, n) in enumerate(
-              ([(ae_url, "AridEnvelope wall economic performance dashboard")] if AE_READY else []) + [(p_url, "Sun path and shadow calculator"), (sd_url, "Shading device designer"), (pb_url, "Paneled beam calculator"), (wf_url, "Waffle slab calculator"), (s_url, "Stair design calculator"), (u_url, "Wall U-value calculator"),
+              ([(ae_url, "AridEnvelope wall economic performance dashboard")] if AE_READY else []) + [(p_url, "Sun path and shadow calculator"), (sd_url, "Shading device designer"), (pb_url, "Paneled beam calculator"), (wf_url, "Waffle slab calculator"), (s_url, "Stair design calculator"), (u_url, "Wall U-value calculator"), (rp_url, "AI render prompt builder"),
                (u_url + "#materials", "Thermal properties of building materials")])], "author": author}
     head = redirect + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     desc = ("Free sun path, paneled beam, waffle slab, stair design and wall U-value calculators for architecture students, with a table of the thermal "
@@ -1949,7 +1957,7 @@ def build_tools(profile):
            "خصائص مواد البناء", "مواد البناء في مصر", "طلاب العمارة"]
     write_page("tools", layout(profile, f'Free Tools for Architecture Students: Sun Path, Paneled Beam, Waffle Slab, Stair & U-value Calculators | {name_en}', desc,
                                body, "../", site + "/tools/", head, "", "tools", kws))
-    return [site + "/tools/", *([ae_url] if AE_READY else []), p_url, sd_url, pb_url, pb_url.replace("_EN.html", "_AR.html"), wf_url, wf_url.replace("_EN.html", "_AR.html"), s_url, u_url]
+    return [site + "/tools/", *([ae_url] if AE_READY else []), p_url, sd_url, pb_url, pb_url.replace("_EN.html", "_AR.html"), wf_url, wf_url.replace("_EN.html", "_AR.html"), s_url, u_url, rp_url]
 
 
 def build_courses(profile):
@@ -2036,6 +2044,9 @@ def write_search_index(profile, papers):
         add("tool", "tools/waffle-slab/Waffle_Slab_Calculator_EN.html", {"en": "Waffle Slab Calculator", "ar": "حاسبة البلاطة الوافل"},
             ["waffle slab", "waffle mould", "ribbed slab", "two-way joist", "concrete quantities", "takeoff", "slab section",
              "بلاطة وافل", "قوالب", "حصر الخرسانة", "كميات الخرسانة", "عصب", "بلاطة معصبة"])
+        add("tool", "tools/render-prompt/", {"en": "AI render prompt builder", "ar": "منشئ برومبت الرندر بالذكاء الاصطناعي"},
+            ["render", "AI render", "prompt", "prompt builder", "Midjourney", "weather", "time of day", "golden hour", "sun angle", "materials", "facade",
+             "رندر", "إظهار معماري", "برومبت", "ذكاء اصطناعي", "الطقس", "الساعة الذهبية", "زاوية الشمس", "الخامات", "الواجهة"])
         add("tool", "tools/stairs/", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
             ["stairs", "staircase", "riser", "tread", "سلم", "سلالم", "درج", "قائمة", "نائمة", "بسطة"])
         add("tool", "tools/u-value/", {"en": "Wall U-value calculator", "ar": "حاسبة العزل الحراري للحائط (معامل U)"},
