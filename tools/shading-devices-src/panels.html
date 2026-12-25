@@ -1,43 +1,11 @@
 <section class="panel" aria-labelledby="h1">
-  <h2 id="h1" data-i18n="s1">1. Building plan</h2>
-  <div class="two">
-    <div>
-      <div class="grid">
-        <div><label for="pmode" data-i18n="pmode">Plan input</label>
-          <select id="pmode"><option value="rect" data-i18n="pRect">Rectangle + rotation</option><option value="square" data-i18n="pSq">Square</option><option value="circle" data-i18n="pCirc">Circle</option><option value="L" data-i18n="pL">L-shape</option><option value="U" data-i18n="pU">U-shape</option><option value="H" data-i18n="pH">H-shape</option><option value="poly" data-i18n="pPoly">Polygon (vertex coordinates)</option></select></div>
-        <div><label for="north"><span data-i18n="north">Plan-up direction (° clockwise from true north)</span></label>
-          <input id="north" type="number" step="any" value="0" inputmode="decimal"></div>
-      </div>
-      <div id="rectBox" class="grid" style="margin-top:12px">
-        <div><label for="rw" id="lrw">Width along plan X (m)</label><input id="rw" type="number" step="any" value="40" inputmode="decimal"></div>
-        <div id="rdBox"><label for="rd" data-i18n="rd">Depth along plan Y (m)</label><input id="rd" type="number" step="any" value="14" inputmode="decimal"></div>
-        <div id="rtBox" hidden><label for="rt" data-i18n="rt">Wing / arm thickness (m)</label><input id="rt" type="number" step="any" value="12" inputmode="decimal"></div>
-      </div>
-      <div id="polyBox" style="margin-top:12px" hidden>
-        <label for="poly" data-i18n="poly">Vertices x,y in metres, one per line (plan X right, Y up)</label>
-        <textarea id="poly" spellcheck="false">0,0
-30,0
-30,12
-12,12
-12,30
-0,30</textarea>
-      </div>
-      <p class="small" data-i18n="planHelp">Each edge is treated as a facade; its outward normal gives the facade orientation. Edges shorter than 0.5 m are ignored.</p>
-      <p class="err" id="e_plan" role="alert"></p>
-    </div>
-    <div><svg id="planSvg" class="fig" viewBox="0 0 320 320" role="img" aria-labelledby="h1"></svg></div>
-  </div>
-</section>
-
-<section class="panel" aria-labelledby="h2">
-  <h2 id="h2" data-i18n="s2">2. Climate and occupancy</h2>
+  <h2 id="h1" data-i18n="s1">1. City and building plan</h2>
   <div class="grid">
-    <div><label for="csrc" data-i18n="csrc">Climate source</label>
-      <select id="csrc"><option value="epw" data-i18n="cEpw">EPW weather file (recommended)</option><option value="manual" data-i18n="cMan">Manual: latitude + overheated months (clear sky)</option></select></div>
-    <div id="epwBox"><label for="epw" data-i18n="epwFile">EPW file</label><input id="epw" type="file" accept=".epw,.EPW,text/plain"></div>
+    <div><label for="csrc" data-i18n="city">City (built-in climate data)</label><select id="csrc"></select></div>
+    <div><label for="pmode" data-i18n="pmode">Building shape</label>
+      <select id="pmode"><option value="rect" data-i18n="pRect">Rectangle</option><option value="square" data-i18n="pSq">Square</option><option value="circle" data-i18n="pCirc">Circle</option><option value="L" data-i18n="pL">L-shape</option><option value="U" data-i18n="pU">U-shape</option><option value="H" data-i18n="pH">H-shape</option><option value="poly" data-i18n="pPoly">Corner coordinates</option></select></div>
   </div>
-  <p class="small" id="climSum" aria-live="polite"></p>
-  <p class="err" id="e_clim" role="alert"></p>
+  <div id="epwBox" style="margin-top:12px" hidden><label for="epw" data-i18n="epwFile">EPW file</label><input id="epw" type="file" accept=".epw,.EPW,text/plain"></div>
   <div id="manBox" hidden>
     <div class="grid" style="margin-top:8px">
       <div><label for="mlat" data-i18n="lat">Latitude (°, north +)</label><input id="mlat" type="number" step="any" value="30.04" inputmode="decimal"></div>
@@ -46,53 +14,48 @@
     </div>
     <h3 data-i18n="overM">Overheated months (shade these)</h3><div class="months" id="overMonths"></div>
   </div>
-  <div id="critBox">
-    <h3 data-i18n="crit">Overheated-hour criterion</h3>
-    <div class="grid">
-      <div><label for="cmode" data-i18n="cmode">Criterion</label><select id="cmode"><option value="fixed" data-i18n="cFixed">Fixed dry-bulb threshold</option><option value="adaptive" data-i18n="cAdapt">Adaptive comfort upper limit (ASHRAE 55, 80%)</option></select></div>
-      <div id="thrBox"><label for="thr" data-i18n="thr">Threshold (°C)</label><input id="thr" type="number" step="0.5" value="26" inputmode="decimal"></div>
+  <p class="small" id="climSum" aria-live="polite"></p>
+  <p class="err" id="e_clim" role="alert"></p>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <div id="rectBox" class="grid">
+        <div><label for="rw" id="lrw">Width along plan X (m)</label><input id="rw" type="number" step="any" value="40" inputmode="decimal"></div>
+        <div id="rdBox"><label for="rd" data-i18n="rd">Depth along plan Y (m)</label><input id="rd" type="number" step="any" value="14" inputmode="decimal"></div>
+        <div id="rtBox" hidden><label for="rt" data-i18n="rt">Wing / arm thickness (m)</label><input id="rt" type="number" step="any" value="12" inputmode="decimal"></div>
+      </div>
+      <div id="polyBox" hidden>
+        <label for="poly" data-i18n="poly">Vertices x,y in metres, one per line (plan X right, Y up)</label>
+        <textarea id="poly" spellcheck="false">0,0
+30,0
+30,12
+12,12
+12,30
+0,30</textarea>
+      </div>
+      <div style="margin-top:12px"><label for="north"><span data-i18n="north">Plan-up direction (° clockwise from true north)</span></label>
+        <input id="north" type="number" step="any" value="0" inputmode="decimal"></div>
+      <p class="small" data-i18n="planHelp">Each wall is treated as a facade.</p>
+      <p class="err" id="e_plan" role="alert"></p>
     </div>
+    <div><svg id="planSvg" class="fig" viewBox="0 0 320 320" role="img" aria-labelledby="h1"></svg></div>
   </div>
-  <h3 data-i18n="occ">Occupancy (educational building)</h3>
-  <div class="grid">
-    <div><label for="occS" data-i18n="occS">Occupied from (local hour)</label><input id="occS" type="number" min="0" max="24" step="0.5" value="8" inputmode="decimal"></div>
-    <div><label for="occE" data-i18n="occE">Occupied until (local hour)</label><input id="occE" type="number" min="0" max="24" step="0.5" value="16" inputmode="decimal"></div>
-    <div><label for="dni" data-i18n="dni">Ignore hours with direct beam below (W/m²)</label><input id="dni" type="number" min="0" step="10" value="50" inputmode="decimal"></div>
-  </div>
-  <h3 data-i18n="occM">Occupied months (untick holidays)</h3><div class="months" id="occMonths"></div>
-  <p class="err" id="e_occ" role="alert"></p>
-</section>
-
-<section class="panel" aria-labelledby="h3t">
-  <h2 id="h3t" data-i18n="s3">3. Window and design goals</h2>
-  <div class="grid">
-    <div><label for="Hw" data-i18n="Hw">Window height (m)</label><input id="Hw" type="number" step="any" value="1.5" inputmode="decimal"></div>
-    <div><label for="gap" data-i18n="gap">Gap: overhang above window head (m)</label><input id="gap" type="number" step="any" value="0.1" inputmode="decimal"></div>
-    <div><label for="Sp" data-i18n="Sp">Window opening width = fin spacing (m)</label><input id="Sp" type="number" step="any" value="1.2" inputmode="decimal"></div>
-    <div><label for="tw" data-i18n="tw">Wall thickness — drawings only (m)</label><input id="tw" type="number" step="any" value="0.25" inputmode="decimal"></div>
-    <div><label for="tgt" data-i18n="tgt">Target cut of overheated direct sun (%)</label><input id="tgt" type="number" step="1" value="80" inputmode="decimal"></div>
-    <div><label for="ret" data-i18n="ret">Minimum cool-period sun retained (%)</label><input id="ret" type="number" step="1" value="50" inputmode="decimal"></div>
-    <div><label for="Pmax" data-i18n="Pmax">Max overhang projection (m)</label><input id="Pmax" type="number" step="0.1" value="1.5" inputmode="decimal"></div>
-    <div><label for="Dmax" data-i18n="Dmax">Max fin depth (m)</label><input id="Dmax" type="number" step="0.1" value="1" inputmode="decimal"></div>
-  </div>
-  <p class="err" id="e_win" role="alert"></p>
 </section>
 
 <section class="panel" aria-labelledby="h3b">
-  <h2 id="h3b" data-i18n="s3b">Floor and surroundings</h2>
+  <h2 id="h3b" data-i18n="sFW">2. Floor and window</h2>
   <div class="grid">
     <div><label for="nfl" data-i18n="nfl">Number of floors</label><input id="nfl" type="number" min="1" max="12" step="1" value="3" inputmode="numeric"></div>
-    <div><label for="fh" data-i18n="fh">Floor-to-floor height (m)</label><input id="fh" type="number" step="any" value="3.6" inputmode="decimal"></div>
-    <div><label for="sill" data-i18n="sill">Window sill height above floor (m)</label><input id="sill" type="number" step="any" value="0.9" inputmode="decimal"></div>
     <div><label for="floorSel" data-i18n="floorSel">Design the devices for floor</label><select id="floorSel"></select></div>
+    <div><label for="Hw" data-i18n="Hw">Window height (m)</label><input id="Hw" type="number" step="any" value="1.5" inputmode="decimal"></div>
+    <div><label for="Sp" data-i18n="Sp">Window width (m)</label><input id="Sp" type="number" step="any" value="1.2" inputmode="decimal"></div>
   </div>
-  <details style="margin-top:12px"><summary data-i18n="obsTitle">Opposite buildings / trees (optional)</summary>
-    <p class="small" data-i18n="obsHelp"></p><div class="scroll" id="obsTbl"></div></details>
+  <p class="small" data-i18n="simpleHelp">Everything else uses safe defaults for schools in Egypt (see Appendix A to change them).</p>
+  <p class="err" id="e_win" role="alert"></p>
   <p class="err" id="e_flr" role="alert"></p>
 </section>
 
 <section class="panel" aria-labelledby="h4" aria-live="polite">
-  <h2 id="h4" data-i18n="s4">4. Results per facade</h2>
+  <h2 id="h4" data-i18n="s4">3. Results per facade</h2>
   <p class="small" id="busy"></p>
   <div id="cards"></div>
   <p class="note" id="globalWarn" hidden></p>
@@ -102,7 +65,43 @@
   </div>
 </section>
 
-<section class="panel" aria-labelledby="h5">
-  <h2 id="h5" data-i18n="s5">Method and limitations</h2>
-  <div id="method"></div>
+<section class="panel" id="appendix" aria-labelledby="hApp">
+  <h2 id="hApp" data-i18n="appT">Appendices</h2>
+  <details id="advDet"><summary data-i18n="appA">Appendix A — Advanced settings (defaults are fine for most uses)</summary>
+    <p class="small" data-i18n="appAhelp"></p>
+    <div id="critBox">
+      <h3 data-i18n="crit">Overheated-hour criterion</h3>
+      <div class="grid">
+        <div><label for="cmode" data-i18n="cmode">Criterion</label><select id="cmode"><option value="fixed" data-i18n="cFixed">Fixed dry-bulb threshold</option><option value="adaptive" data-i18n="cAdapt">Adaptive comfort upper limit (ASHRAE 55, 80%)</option></select></div>
+        <div id="thrBox"><label for="thr" data-i18n="thr">Threshold (°C)</label><input id="thr" type="number" step="0.5" value="26" inputmode="decimal"></div>
+      </div>
+    </div>
+    <h3 data-i18n="occ">Occupancy (educational building)</h3>
+    <div class="grid">
+      <div><label for="occS" data-i18n="occS">Occupied from (local hour)</label><input id="occS" type="number" min="0" max="24" step="0.5" value="8" inputmode="decimal"></div>
+      <div><label for="occE" data-i18n="occE">Occupied until (local hour)</label><input id="occE" type="number" min="0" max="24" step="0.5" value="16" inputmode="decimal"></div>
+      <div><label for="dni" data-i18n="dni">Ignore hours with direct beam below (W/m²)</label><input id="dni" type="number" min="0" step="10" value="50" inputmode="decimal"></div>
+    </div>
+    <h3 data-i18n="occM">Occupied months (untick holidays)</h3><div class="months" id="occMonths"></div>
+    <p class="err" id="e_occ" role="alert"></p>
+    <h3 data-i18n="goals">Design goals and limits</h3>
+    <div class="grid">
+      <div><label for="tgt" data-i18n="tgt">Target cut of overheated direct sun (%)</label><input id="tgt" type="number" step="1" value="80" inputmode="decimal"></div>
+      <div><label for="ret" data-i18n="ret">Minimum cool-period sun retained (%)</label><input id="ret" type="number" step="1" value="50" inputmode="decimal"></div>
+      <div><label for="Pmax" data-i18n="Pmax">Max overhang projection (m)</label><input id="Pmax" type="number" step="0.1" value="1.5" inputmode="decimal"></div>
+      <div><label for="Dmax" data-i18n="Dmax">Max fin depth (m)</label><input id="Dmax" type="number" step="0.1" value="1" inputmode="decimal"></div>
+    </div>
+    <h3 data-i18n="geo">Window and storey details</h3>
+    <div class="grid">
+      <div><label for="fh" data-i18n="fh">Floor-to-floor height (m)</label><input id="fh" type="number" step="any" value="3.6" inputmode="decimal"></div>
+      <div><label for="sill" data-i18n="sill">Window sill height above floor (m)</label><input id="sill" type="number" step="any" value="0.9" inputmode="decimal"></div>
+      <div><label for="gap" data-i18n="gap">Gap: overhang above window head (m)</label><input id="gap" type="number" step="any" value="0.1" inputmode="decimal"></div>
+      <div><label for="tw" data-i18n="tw">Wall thickness — drawings only (m)</label><input id="tw" type="number" step="any" value="0.25" inputmode="decimal"></div>
+    </div>
+    <h3 data-i18n="obsTitle">Opposite buildings / trees (optional)</h3>
+    <p class="small" data-i18n="obsHelp"></p><div class="scroll" id="obsTbl"></div>
+  </details>
+  <details><summary data-i18n="appB">Appendix B — What this version changed and how to read the results</summary><div id="appB"></div></details>
+  <details><summary data-i18n="s5">Appendix C — Method and limitations</summary><div id="method"></div></details>
+  <details><summary data-i18n="appD">Appendix D — Climate data and credits</summary><div id="appD"></div></details>
 </section>
