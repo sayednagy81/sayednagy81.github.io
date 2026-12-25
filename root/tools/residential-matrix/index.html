@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Residential space matrix tool | Dr. Sayed Marey Nagy</title><meta name="description" content="Free interactive tool for apartments and residential buildings: editable adjacency matrix and bubble diagram, minimum areas, heights and opening ratios from the Egyptian building law regulations, and a natural ventilation and patio check."><meta name="author" content="Dr. Sayed Marey Nagy"><link rel="canonical" href="https://sayednagy81.github.io/tools/residential-matrix/"><meta property="og:type" content="website"><meta property="og:title" content="Residential space matrix tool"><meta property="og:description" content="Free interactive tool for apartments and residential buildings: editable adjacency matrix and bubble diagram, minimum areas, heights and opening ratios from the Egyptian building law regulations, and a natural ventilation and patio check."><meta property="og:url" content="https://sayednagy81.github.io/tools/residential-matrix/"><link rel="icon" href="../../static/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a0a0a0);--rule:light-dark(#d6d6d6,#333);--red:#e4002b;--ok:light-dark(#1b6e2e,#6fd38a);--pan:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+main{max-width:1240px;margin:auto;padding:0 18px 60px}
+header{border-top:10px solid var(--ink);padding:22px 0 8px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-stretch:112%;font-weight:800}
+h2{font-size:26px;line-height:1.1;margin:44px 0 6px;font-stretch:112%;border-top:3px solid var(--ink);padding-top:10px}
+p{max-width:70ch;margin:6px 0}.mut{color:var(--mut);font-size:14px}
+nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;font-size:15px}nav a{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;display:block}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--rule);padding:6px 6px;text-align:left;vertical-align:top;font-size:14px}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.mx td,.mx th{text-align:center;padding:2px;font-size:12px}.mx th.r{text-align:right;white-space:nowrap}
+.mx th.c{writing-mode:vertical-rl;transform:rotate(180deg);height:120px;font-weight:600}
+.mx button{width:100%;min-width:34px;height:40px;border:0;font:700 15px Archivo,Arial;cursor:pointer;border-radius:0}
+.v2{background:var(--ink);color:var(--bg)}.v1{background:var(--rule);color:var(--ink)}.v0{background:transparent;color:var(--mut)}.vn{background:var(--red);color:#fff}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:8px 0}.leg span{display:inline-flex;gap:6px;align-items:center}.leg i{width:16px;height:16px;display:inline-block}
+input,select{font:16px Archivo,Arial;padding:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);width:100%;min-height:40px}
+button.b{font:600 15px Archivo,Arial;padding:10px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+button.b.p{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}.bar label{font-size:14px}
+.fail{color:var(--red);font-weight:700}.okk{color:var(--ok);font-weight:600}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin:8px 0}.big b{display:block;font-size:44px;line-height:1;font-stretch:112%}
+.ck td{min-width:80px}.ck td.w{min-width:170px}
+.note{border-left:6px solid var(--red);padding:6px 12px;background:var(--pan);margin:10px 0;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><div style="max-width:1240px;margin:auto;padding:10px 18px 0;font-size:14px;display:flex;gap:16px;flex-wrap:wrap"><a href="../../" style="color:inherit">← Home | الرئيسية</a><a href="../" style="color:inherit">All tools | كل الأدوات</a><a href="Residential_Matrix_Tool.xlsx" download style="color:inherit">Download the Excel version | تحميل نسخة Excel</a><a href="../../drawings/" style="color:inherit">Drawings | الرسومات</a></div><main>
+<header><h1>Residential space matrix</h1>
+<p>Relationships, code minimums and a ventilation check for an apartment or a residential building, from the Executive Regulations of Building Law 119/2008 (Decree 144/2009), Articles 93 to 100. Where no official value was found the page says “not found”.</p>
+<nav class="scroll"><a href="#matrix">Matrix</a><a href="#check">Compliance check</a><a href="#code">Code values</a><a href="#patio">Patios</a><a href="#structure">Structure</a><a href="#sources">Sources</a></nav></header>
+
+<section id="matrix" class="hero">
+<div><svg id="bub" height="440" role="img" aria-label="Bubble diagram of space relationships"></svg>
+<div class="leg"><span><i style="background:var(--ink)"></i>direct</span><span><i style="background:var(--mut)"></i>near / via another space</span><span><i style="background:var(--red)"></i>keep apart</span><span>dashed ring: building level</span></div></div>
+<div><div class="scroll"><table class="mx" id="mx"></table></div>
+<p class="mut">Tap a cell to change it: 2 direct, 1 near, 0 no link, −1 keep apart. Both halves update together. This is a design proposal, not a code value.</p>
+<div class="bar"><button class="b" id="mxReset">Reset matrix</button></div></div>
+</section>
+
+<h2 id="check">Compliance check</h2>
+<p>Your rules: every space naturally ventilated except corridor, lobby and the apartment entrance (exempt as in Art. 96); the internal patio is at least 2.5 m each side and may ventilate only the utility room, bathroom, kitchen and stairs. Code checks come from Arts. 93, 94, 96 and 98.</p>
+<div class="big"><div><b id="nFail">0</b>spaces fail</div><div><b id="nOk">0</b>spaces pass</div><div><b id="pArea">7.5</b>m² min service patio at this H</div></div>
+<div class="bar"><label>Building height H (m)<input id="H" type="number" step="0.1" min="0"></label>
+<button class="b" id="add">Add space</button><button class="b" id="smp">Load sample apartment</button><button class="b" id="clr">Clear all</button></div>
+<div class="scroll"><table class="ck stack" id="ck"></table></div>
+<p class="mut" id="smpNote">Rows loaded from the sample are sample values for illustration.</p>
+<div class="note">Code note on your 2.5 m patio: Art. 98 also sets a minimum internal patio area for service spaces (7.5 m² up to H = 10 m, 10 m² up to 20 m, 12.5 m² up to 30 m). A 2.5 × 2.5 m patio is 6.25 m², below the smallest of these, so a 2.5 × 3.0 m patio is the smallest that passes up to 10 m.</div>
+
+<h2 id="code">Code values per space</h2>
+<div class="scroll"><table class="stack" id="cv"></table></div>
+
+<h2 id="patio">Courtyards and patios, Art. 98</h2>
+<p>H is the height of the tallest facade on the courtyard, measured from the sill of the first opening it lights.</p>
+<table class="stack"><thead><tr><th>Serves</th><th>Min dimension</th><th>Internal min area</th></tr></thead><tbody>
+<tr><td>Bedrooms, reception (rooms)</td><td>max(0.25H, 3 m)</td><td>9 m² (the H-based alternative was not read clearly)</td></tr>
+<tr><td>Kitchen, bathroom, WC, stairs, laundry</td><td>2.5 m</td><td>7.5 m² (H ≤ 10), 10 m² (H ≤ 20), 12.5 m² (H ≤ 30), +2.5 m² per extra 10 m</td></tr>
+<tr><td>Your rule</td><td>2.5 m each side</td><td>Utility, bathroom, kitchen and stairs only</td></tr></tbody></table>
+<p class="mut">Also Art. 98: projections must not reduce the minimum area and the courtyard needs rainwater drainage. Art. 99: a facade recess for light may be at most twice as deep as its minimum width. Art. 101: no stairs, lifts or other structures may reduce a courtyard below the minimum.</p>
+<p class="mut">Stairs, Art. 100: flight width 110 cm for floors with up to four units (a 130 cm row exists, its condition unclear in the transcription); going ≥ 27 cm; riser ≤ 17 cm; at most 14 risers per flight; guard ≥ 90 cm; headroom ≥ 2.10 m.</p>
+
+<h2 id="structure">Structural systems</h2>
+<div class="scroll"><table class="stack" id="st"></table></div>
+
+<h2 id="sources">Sources and phase 2 data</h2>
+<div id="src"></div>
+<p>The same data, with your matrix and spaces, as JSON for the next step (generating plans and working drawings).</p>
+<div class="bar"><button class="b p" id="cp">Copy JSON</button><span id="cpn" class="mut"></span></div>
+</main>
+<script>
+{
+const D={"version": "1.0", "made": "2026-12-22", "purpose": "Input data for phase 2 (plan and working-drawing generation)", "not_found_marker": "not found", "spaces": [{"id": "entrance", "en": "Entrance (apartment)", "ar": "مدخل الشقة", "scope": "apartment", "kind": "circulation", "min_area": "not found", "min_dim": "not found", "min_h": 2.3, "ratio": "exempt", "single_open": "not found", "door": "not found", "vent_req": "No", "patio_ok": "n/a", "code": "Art. 93: clear height may drop to 2.30 m for entrances. Art. 96: entrances are excluded from the opening rules. Min area/width: not found.", "rule": "Your rule (confirmed 22 Dec 2026): exempt, as the code does (Art. 96)."}, {"id": "reception", "en": "Reception / living", "ar": "الاستقبال / المعيشة", "scope": "apartment", "kind": "habitable", "min_area": "not found", "min_dim": "not found", "min_h": 2.7, "ratio": 0.08, "single_open": 0.5, "door": "not found", "vent_req": "Yes", "patio_ok": "No", "code": "Art. 93: min clear height 2.70 m. Art. 96: living areas are treated like residential rooms for openings (8%). Art. 94 table has no separate row for halls; the regulation's definition of a residential room excludes halls, so min area/width: not found. Art. 96: kitchen may open into the living area if mechanical ventilation is provided where needed.", "rule": "Your rule: ventilated to the outside, not to the internal patio."}, {"id": "bedroom", "en": "Bedroom", "ar": "غرفة النوم", "scope": "apartment", "kind": "habitable", "min_area": 7.5, "min_dim": 2.5, "min_h": 2.7, "ratio": 0.08, "single_open": 0.5, "door": 0.8, "vent_req": "Yes", "patio_ok": "No", "code": "Art. 94: residential room min 7.5 m2, min dimension 2.5 m. Art. 93: 2.70 m. Art. 96: openings >= 8% of floor area; each opening >= 0.5 m2 where there are several; sill >= 0.90 m unless balcony or guard >= 0.90 m. Art. 97: door >= 80 cm. Art. 98: courtyard serving rooms min dimension max(0.25H, 3 m); internal courtyard min area 9 m2 (the H-based alternative in the table was not read clearly).", "rule": "Your rule: ventilated to the outside, not to the internal patio."}, {"id": "kitchen", "en": "Kitchen", "ar": "المطبخ", "scope": "apartment", "kind": "service", "min_area": 3.0, "min_dim": 1.5, "min_h": 2.7, "ratio": 0.1, "single_open": 0.25, "door": 0.7, "vent_req": "Yes", "patio_ok": "Yes", "code": "Art. 94: kitchen min 3.00 m2, min dimension 1.50 m. Art. 93: 2.70 m (kitchen is not in the 2.30 m list). Art. 96: openings >= 10%; each >= 0.25 m2. Art. 97: door >= 70 cm. Art. 98: service courtyard min dimension 2.5 m; internal area 7.5 / 10 / 12.5 m2 for H up to 10 / 20 / 30 m, +2.5 m2 per extra 10 m.", "rule": "Your rule: may ventilate on the internal patio (>= 2.5 m each side)."}, {"id": "bathroom", "en": "Bathroom", "ar": "الحمام", "scope": "apartment", "kind": "service", "min_area": 1.5, "min_dim": 1.2, "min_h": 2.3, "ratio": 0.1, "single_open": 0.25, "door": 0.7, "vent_req": "Yes", "patio_ok": "Yes", "code": "Art. 94: bathroom min 1.50 m2, min dimension 1.20 m (WC/toilet: 0.80 m2, 0.80 m). Art. 93: may drop to 2.30 m. Art. 96: openings >= 10%; each >= 0.25 m2. Art. 97: door >= 70 cm. Art. 98: service courtyard rules as kitchen.", "rule": "Your rule: may ventilate on the internal patio."}, {"id": "utility", "en": "Utility / laundry room", "ar": "غرفة الغسيل / الخدمات", "scope": "apartment", "kind": "service", "min_area": "not found", "min_dim": "not found", "min_h": 2.3, "ratio": 0.1, "single_open": 0.25, "door": "not found", "vent_req": "Yes", "patio_ok": "Yes", "code": "Art. 93: laundry rooms may drop to 2.30 m. Art. 96: 10% applies to service facilities (the list names bathroom, kitchen, WC, stair well 'etc.'). Art. 98: service courtyard row covers laundry/storage, min dimension 2.5 m. Min area/width: not found.", "rule": "Your rule: may ventilate on the internal patio."}, {"id": "corridor", "en": "Corridor", "ar": "الطرقة / الممر", "scope": "apartment", "kind": "circulation", "min_area": "not found", "min_dim": "not found", "min_h": 2.3, "ratio": "exempt", "single_open": "not found", "door": "not found", "vent_req": "No", "patio_ok": "n/a", "code": "Art. 93: internal corridors may drop to 2.30 m. Art. 96: corridors are excluded from the opening rules. Min width: not found.", "rule": "Your rule: may be unventilated."}, {"id": "lobby", "en": "Building entrance lobby", "ar": "مدخل العمارة / اللوبي", "scope": "building", "kind": "circulation", "min_area": "not found", "min_dim": "not found", "min_h": 2.3, "ratio": "exempt", "single_open": "not found", "door": "not found", "vent_req": "No", "patio_ok": "n/a", "code": "Art. 93: 2.30 m allowed for entrances (lobby read as an entrance; confirm). Art. 96: distribution halls, corridors and entrances are excluded from the opening rules. Min area/width: not found.", "rule": "Your rule: may be unventilated."}, {"id": "stairs", "en": "Stairs (shared)", "ar": "السلم", "scope": "building", "kind": "service", "min_area": "not found", "min_dim": "not found", "min_h": "not found", "ratio": 0.1, "single_open": 0.5, "door": "not found", "vent_req": "Yes", "patio_ok": "Yes", "code": "Art. 100: flight width 110 cm for floors with up to four units (a 130 cm row exists; its condition is unclear in the transcription); going >= 27 cm; riser <= 17 cm; max 14 risers then a landing; guard >= 90 cm; headroom >= 2.10 m. Art. 96: stair well is a service facility (10%) but each opening >= 0.5 m2. Art. 96: a door opening onto the stair must be >= 1 m from it. Art. 98: service courtyard, min dimension 2.5 m.", "rule": "Your rule: may ventilate on the internal patio."}], "adjacency": {"order": ["entrance", "reception", "bedroom", "kitchen", "bathroom", "utility", "corridor", "lobby", "stairs"], "scale": {"2": "direct", "1": "near / via another space", "0": "no link", "-1": "keep apart"}, "matrix": [[null, 2, 0, 1, 1, 0, 2, 2, 1], [2, null, 0, 1, 1, 0, 2, 0, 0], [0, 0, null, -1, 1, 0, 2, -1, -1], [1, 1, -1, null, 0, 2, 1, 0, 0], [1, 1, 1, 0, null, 1, 2, -1, 0], [0, 0, 0, 2, 1, null, 1, 0, 0], [2, 2, 2, 1, 2, 1, null, 0, 0], [2, 0, -1, 0, -1, 0, 0, null, 2], [1, 0, -1, 0, 0, 0, 0, 2, null]], "note": "Design proposal, not a code value"}, "courtyards": {"habitable": {"min_dim": "max(0.25H, 3)", "internal_min_area_m2": 9, "note": "H-based alternative for area not read clearly"}, "service": {"min_dim_m": 2.5, "internal_min_area_m2": {"H<=10": 7.5, "H<=20": 10, "H<=30": 12.5, "per extra 10 m": 2.5}}, "user_rule": {"min_side_m": 2.5, "may_serve": ["utility", "bathroom", "kitchen", "stairs"]}}, "stairs": {"flight_width_cm_up_to_4_units": 110, "going_min_cm": 27, "riser_max_cm": 17, "max_risers_per_flight": 14, "guard_min_cm": 90, "headroom_min_m": 2.1}, "structural_systems": [{"system": "RC skeleton frame (columns + beams + solid slabs)", "ar": "هيكل خرساني (أعمدة وكمرات وبلاطات مصمتة)", "use": "General guidance: the usual system for multi-storey apartment blocks; walls are non-load-bearing infill, so plans can change between floors.", "code": "Egyptian code for design and construction of RC structures: official text and clause values not reached. Not found."}, {"system": "RC flat slab / flat plate on columns", "ar": "بلاطات لاكمرية", "use": "General guidance: flat ceilings and freer partition layouts; deeper slabs and punching checks at columns.", "code": "Same RC code: clause values not found."}, {"system": "Load-bearing masonry walls", "ar": "حوائط حاملة", "use": "General guidance: low-rise houses; walls must line up floor to floor, which fixes room layouts.", "code": "Egyptian masonry code: official text not reached. Not found."}, {"system": "Loads on all systems", "ar": "الأحمال", "use": "Dead, live, wind and seismic loads for any system.", "code": "HBRC page lists 'The Egyptian code of calculating loads and forces in construction and building works' (no number given). Clause values not found."}], "ventilation_sources": ["Outside (street / setback)", "Internal patio", "Mechanical only", "None"], "sample_building_height_m": 9.0, "sample_program": [{"type": "Entrance (apartment)", "area": 4.5, "dim": 1.5, "h": 2.6, "open": 0.0, "src": "None", "p1": null, "p2": null}, {"type": "Reception / living", "area": 24.0, "dim": 4.0, "h": 2.9, "open": 3.0, "src": "Outside (street / setback)", "p1": null, "p2": null}, {"type": "Bedroom", "area": 14.0, "dim": 3.5, "h": 2.9, "open": 1.5, "src": "Outside (street / setback)", "p1": null, "p2": null}, {"type": "Bedroom", "area": 10.5, "dim": 3.0, "h": 2.9, "open": 1.0, "src": "Internal patio", "p1": 3.0, "p2": 3.0}, {"type": "Kitchen", "area": 9.0, "dim": 2.4, "h": 2.9, "open": 1.0, "src": "Internal patio", "p1": 2.5, "p2": 3.0}, {"type": "Bathroom", "area": 4.0, "dim": 1.8, "h": 2.4, "open": 0.4, "src": "Internal patio", "p1": 2.5, "p2": 2.5}, {"type": "Utility / laundry room", "area": 3.0, "dim": 1.5, "h": 2.4, "open": 0.4, "src": "Internal patio", "p1": 2.5, "p2": 3.0}, {"type": "Corridor", "area": 6.0, "dim": 1.1, "h": 2.4, "open": 0.0, "src": "None", "p1": null, "p2": null}, {"type": "Building entrance lobby", "area": 12.0, "dim": 2.5, "h": 3.0, "open": 0.0, "src": "None", "p1": null, "p2": null}, {"type": "Stairs (shared)", "area": 14.0, "dim": 2.6, "h": null, "open": 1.5, "src": "Internal patio", "p1": 2.5, "p2": 3.0}], "sources": [{"id": "REG", "title": "Executive Regulations of the Building Law 119/2008 (Ministerial Decree 144/2009)", "used_for": "Arts. 93 (heights), 94 (min areas/dims), 96 (openings), 97 (doors), 98 (courtyards), 99 (recesses), 100 (stairs)", "where_read": "https://lawyeregypt.net (transcription of the regulation)", "official_record": "https://manshurat.org/node/12555 (decree record; PDF is a scan, not machine-checked)", "caveat": "Regulation is marked 'amended' on manshurat.org; amendments not checked. Confirm against the current official text."}, {"id": "USER", "title": "Dr. Sayed Nagy's design rules (voice call, 22 Dec 2026)", "used_for": "All spaces naturally ventilated except corridor and lobby; internal patio min 2.5 m each side; patio may ventilate only utility room, bathroom, kitchen and stairs", "where_read": "this project's chat", "official_record": "", "caveat": "Design rule, not a code clause."}, {"id": "HBRC", "title": "HBRC code list (page copy)", "used_for": "Names 'The Egyptian code of calculating loads and forces in construction and building works' (no number given)", "where_read": "https://demosites.mans.edu.eg/hbrc/en/activities/codes", "official_record": "", "caveat": "Page copy hosted on a university demo site; RC and masonry codes are not listed there."}]};
+const S=D.spaces,ids=S.map(s=>s.id),byEn=Object.fromEntries(S.map(s=>[s.en,s]));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+const clone=o=>JSON.parse(JSON.stringify(o));
+let st={adj:clone(D.adjacency.matrix),H:D.sample_building_height_m,rows:clone(D.sample_program)};
+const hot=window.claude?.hot;
+function save(){hot?.snapshot?.(()=>st)}
+function fmt(v,u=''){return typeof v==='number'?(u==='%'?Math.round(v*100)+'%':v.toFixed(2)+u):esc(v)}
+// matrix
+function drawMx(){
+ let h='<tr><th></th>'+S.map(s=>`<th class="c">${esc(s.en)}</th>`).join('')+'</tr>';
+ h+=S.map((s,i)=>'<tr><th class="r">'+esc(s.en)+'</th>'+S.map((t,j)=>{
+  if(i===j)return '<td>·</td>';const v=st.adj[i][j];
+  return `<td><button class="${v===2?'v2':v===1?'v1':v===-1?'vn':'v0'}" data-i="${i}" data-j="${j}" aria-label="${esc(s.en)} to ${esc(t.en)}: ${v}">${v===-1?'−1':v}</button></td>`}).join('')+'</tr>').join('');
+ $('mx').innerHTML=h;drawBub();
+}
+$('mx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;
+ const nx={2:1,1:0,0:-1,'-1':2}[st.adj[i][j]];st.adj[i][j]=st.adj[j][i]=nx;drawMx();save()});
+$('mxReset').onclick=()=>{st.adj=clone(D.adjacency.matrix);drawMx();save()};
+const svg=$('bub');
+function drawBub(){
+ const W=svg.clientWidth||600,H=440,cx=W/2,cy=H/2,R=Math.min(W*0.38,170),n=S.length;
+ const P=S.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+ let g='';
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const v=st.adj[i][j];if(!v)continue;
+  const [x1,y1]=P[i],[x2,y2]=P[j];
+  g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v===2?'var(--ink)':v===1?'var(--mut)':'var(--red)'}" stroke-width="${v===2?4:2}" ${v===1?'stroke-dasharray="6 5"':v===-1?'stroke-dasharray="2 5"':''}/>`}
+ const rr=Math.max(24,Math.min(38,W/18));
+ g+=S.map((s,i)=>{const [x,y]=P[i],k=s.kind;const fill=k==='habitable'?'var(--ink)':k==='service'?'var(--rule)':'var(--bg)';
+  const tc=k==='habitable'?'var(--bg)':'var(--ink)';const nm=s.en.split(/[ /(]/)[0];
+  return `<circle cx="${x}" cy="${y}" r="${rr}" fill="${fill}" stroke="var(--ink)" stroke-width="2" ${s.scope==='building'?'stroke-dasharray="5 4"':''}/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${esc(nm)}</text>`}).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const ro=new ResizeObserver(drawBub);ro.observe(svg);
+// checks
+function patioMin(H){return H<=10?7.5:H<=20?10:H<=30?12.5:12.5+2.5*Math.ceil((H-30)/10)}
+const num=v=>v===''||v==null||isNaN(+v)?null:+v;
+function chk(min,val){if(typeof min!=='number')return'no code value';if(val==null)return'enter value';return val>=min?'OK':'FAIL'}
+function evalRow(r,H){const s=byEn[r.type];if(!s)return null;const A=num(r.area),O=num(r.open),p1=num(r.p1),p2=num(r.p2);
+ const o={area:chk(s.min_area,A),dim:chk(s.min_dim,num(r.dim)),h:chk(s.min_h,num(r.h))};
+ const ratio=A?(O??0)/A:null;
+ o.open=s.ratio==='exempt'?'exempt':typeof s.ratio!=='number'?'no code value':ratio==null?'enter area':ratio>=s.ratio?'OK':'FAIL';
+ o.vent=s.vent_req==='No'?'OK (exempt by your rule)':r.src==='None'?'FAIL: no natural ventilation':r.src==='Mechanical only'?'FAIL: needs natural ventilation':(r.src==='Internal patio'&&s.patio_ok!=='Yes')?'FAIL: patio not allowed for this space':!r.src?'enter source':'OK';
+ o.patio=r.src!=='Internal patio'?'–':(p1==null||p2==null)?'enter patio sides':Math.min(p1,p2)<2.5?'FAIL: side under 2.5 m':p1*p2<patioMin(H)?'FAIL: patio area under Art. 98 minimum':'OK';
+ o.ratio=ratio;o.all=Object.values(o).some(v=>typeof v==='string'&&v.startsWith('FAIL'))?'FAIL':'OK';return o}
+const cls=v=>typeof v==='string'&&v.startsWith('FAIL')?'fail':v==='OK'||String(v).startsWith('OK')?'okk':'mut';
+function drawCk(){
+ const H=num(st.H)??0;$('H').value=st.H??'';$('pArea').textContent=patioMin(H).toFixed(1);
+ let nf=0,no=0;
+ const opts=t=>'<option value=""></option>'+S.map(s=>`<option${s.en===t?' selected':''}>${esc(s.en)}</option>`).join('');
+ const vo=v=>'<option value=""></option>'+D.ventilation_sources.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+ const inp=(k,i,v)=>`<input type="number" step="0.01" min="0" id="r${i}${k}" data-k="${k}" data-i="${i}" value="${v??''}" aria-label="${k}">`;
+ let h='<thead><tr><th>Space</th><th>Area m²</th><th>Min dim m</th><th>Height m</th><th>Openings m²</th><th>Ventilation</th><th>Patio m × m</th><th>Area</th><th>Dimension</th><th>Height</th><th>Openings</th><th>Ventilation check</th><th>Patio check</th><th>Overall</th><th></th></tr></thead><tbody>';
+ h+=st.rows.map((r,i)=>{const o=evalRow(r,H);if(o){o.all==='FAIL'?nf++:no++}
+  const c=k=>o?`<td class="${cls(o[k])}">${esc(o[k])}</td>`:'<td></td>';
+  return `<tr><td class="w"><select id="r${i}type" data-k="type" data-i="${i}" aria-label="space">${opts(r.type)}</select></td><td>${inp('area',i,r.area)}</td><td>${inp('dim',i,r.dim)}</td><td>${inp('h',i,r.h)}</td><td>${inp('open',i,r.open)}</td>
+  <td class="w"><select id="r${i}src" data-k="src" data-i="${i}" aria-label="ventilation">${vo(r.src)}</select></td><td><div style="display:flex;gap:4px">${inp('p1',i,r.p1)}${inp('p2',i,r.p2)}</div></td>
+  ${c('area')}${c('dim')}${c('h')}<td class="${o?cls(o.open):''}">${o?esc(o.open)+(o.ratio!=null&&o.open!=='exempt'?' ('+(o.ratio*100).toFixed(1)+'%)':''):''}</td>${c('vent')}${c('patio')}${c('all')}<td><button class="b" data-del="${i}" aria-label="remove row">×</button></td></tr>`}).join('')+'</tbody>';
+ $('ck').innerHTML=h;$('nFail').textContent=nf;$('nOk').textContent=no;
+}
+$('ck').addEventListener('change',e=>{const t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null)return;st.rows[i][k]=t.type==='number'?(t.value===''?null:+t.value):t.value;const f=t.id;drawCk();save();$(f)?.focus()});
+$('ck').addEventListener('click',e=>{const d=e.target.dataset.del;if(d==null)return;st.rows.splice(+d,1);drawCk();save()});
+$('H').addEventListener('change',e=>{st.H=num(e.target.value);drawCk();save()});
+$('add').onclick=()=>{st.rows.push({type:'',area:null,dim:null,h:null,open:null,src:'',p1:null,p2:null});drawCk();save()};
+$('smp').onclick=()=>{st.rows=clone(D.sample_program);st.H=D.sample_building_height_m;drawCk();save()};
+$('clr').onclick=()=>{st.rows=[];drawCk();save()};
+// tables
+$('cv').innerHTML='<thead><tr><th>Space</th><th>Scope</th><th>Min area</th><th>Min dim</th><th>Min height</th><th>Openings</th><th>Door</th><th>Your ventilation rule</th><th>Articles</th></tr></thead><tbody>'+
+ S.map(s=>`<tr><td><b>${esc(s.en)}</b><br>${esc(s.ar)}</td><td>${esc(s.scope)}</td><td>${fmt(s.min_area,' m²')}</td><td>${fmt(s.min_dim,' m')}</td><td>${fmt(s.min_h,' m')}</td><td>${fmt(s.ratio,'%')}</td><td>${fmt(s.door,' m')}</td><td>${esc(s.rule)}</td><td>${esc(s.code)}</td></tr>`).join('')+'</tbody>';
+$('st').innerHTML='<thead><tr><th>System</th><th>Use in residential design</th><th>Egyptian code requirement</th></tr></thead><tbody>'+D.structural_systems.map(s=>`<tr><td><b>${esc(s.system)}</b><br>${esc(s.ar)}</td><td>${esc(s.use)}</td><td>${esc(s.code)}</td></tr>`).join('')+'</tbody>';
+$('src').innerHTML=D.sources.map(s=>`<p><b>${esc(s.title)}</b>. ${esc(s.used_for)}. Read at: ${esc(s.where_read)}${s.official_record?'. Official record: '+esc(s.official_record):''}. <span class="mut">${esc(s.caveat)}</span></p>`).join('');
+$('cp').onclick=()=>{const out=Object.assign(clone(D),{adjacency:Object.assign(clone(D.adjacency),{matrix:st.adj}),building_height_m:st.H,program:st.rows});
+ navigator.clipboard.writeText(JSON.stringify(out,null,1)).then(()=>$('cpn').textContent='Copied.').catch(()=>$('cpn').textContent='Copy was blocked here. The same data is in Residential_Matrix_Data.json.')};
+function start(d){if(d&&d.adj)st=d;drawMx();drawCk()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+addEventListener('claude:export',e=>e.detail.setRows('#cv',S.map(s=>({Space:s.en,Arabic:s.ar,'Min area':String(s.min_area),'Min dim':String(s.min_dim),'Min height':String(s.min_h),Openings:String(s.ratio),Door:String(s.door),Rule:s.rule,Articles:s.code}))));
+}
+</script></body></html>

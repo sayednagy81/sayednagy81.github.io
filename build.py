@@ -49,6 +49,7 @@ UI = {
     "search_ph": ("Search papers, videos, articles…", "ابحث في الأبحاث والفيديوهات والمقالات…"),
     "search_hint": ("↑↓ to move · Enter to open · Esc to close", "↑↓ للتنقل · Enter للفتح · Esc للإغلاق"),
     "tools": ("Tools", "أدوات"),
+    "drawings": ("Drawings", "الرسومات"),
     "courses": ("Courses", "المقررات"),
     "quiz": ("Test yourself", "اختبر نفسك"),
     "questions": ("questions", "أسئلة"),
@@ -892,7 +893,9 @@ def home_tools():
              ("tools/stairs/", "≡", "#a8822f", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
               {"en": "Risers, treads, flights and a scaled section", "ar": "القوائم والنوائم والقلبات وقطاع بمقياس رسم"}),
              ("tools/render-prompt/", "✦", "#12355b", {"en": "AI render prompt builder", "ar": "منشئ برومبت الرندر بالذكاء الاصطناعي"},
-              {"en": "Weather, light, materials, camera and style in three languages", "ar": "الطقس والإضاءة والخامات والكاميرا والأسلوب بثلاث لغات"})]
+              {"en": "Weather, light, materials, camera and style in three languages", "ar": "الطقس والإضاءة والخامات والكاميرا والأسلوب بثلاث لغات"}),
+             ("tools/residential-matrix/", "⊞", "#7a3b2e", {"en": "Residential space matrix", "ar": "مصفوفة علاقات الفراغات السكنية"},
+              {"en": "Adjacency matrix, bubble diagram and code checks for apartments", "ar": "مصفوفة العلاقات ومخطط الفقاعات وفحص الاشتراطات للشقق"})]
     items = "".join(f'<a class="card pcard" href="{h}"><span class="pbadge" style="background:{c}">{s}</span>'
                     f'<span><b>{bi(t)}</b><small>{bi(d)}</small></span></a>' for h, s, c, t, d in cards)
     course = ('<a class="card pcard" href="courses/thermal-comfort/"><span class="pbadge" style="background:#047857">10</span>'
@@ -902,7 +905,79 @@ def home_tools():
     course += (f'<a class="card pcard" href="{COURSE3_URL}" target="_blank" rel="noopener"><span class="pbadge" style="background:#2c6a96">25</span>'
                f'<span><b>{bi(COURSE3_TITLE)}</b><small>{bi({"en": "Interactive units after Ching, a 3D lab and a quiz", "ar": "وحدات تفاعلية عن شينغ ومختبر ثلاثي الأبعاد واختبار"})}</small></span></a>')
     return (f'<section class="wrap"><h2>{ui("courses")}</h2><div class="pgrid">{course}</div></section>'
-            f'<section class="wrap"><h2>{bi({"en": "Free tools for students", "ar": "أدوات مجانية للطلاب"})}</h2><div class="pgrid">{items}</div></section>')
+            f'<section class="wrap"><h2>{bi({"en": "Free tools for students", "ar": "أدوات مجانية للطلاب"})}</h2><div class="pgrid">{items}</div></section>'
+            + home_drawings())
+
+
+def home_drawings():
+    items = "".join(f'<a class="card pcard" href="drawings/#{slug}"><span class="pbadge" style="background:{c}">{s}</span>'
+                    f'<span><b>{bi(t)}</b><small>{bi(d)}</small></span></a>' for slug, s, c, t, d, _ in DRAWINGS)
+    return (f'<section class="wrap"><h2>{ui("drawings")}</h2><div class="pgrid">{items}</div>'
+            f'<p class="center-row"><a class="btn" href="drawings/">{bi({"en": "All drawings →", "ar": "كل الرسومات ←"})}</a></p></section>')
+
+
+# Drawings gallery: files live in root/drawings/<slug>/ and are copied to dist as they are.
+# Each sheet: (file stem, title, [(label, file suffix)]). The PNG preview is <stem>.png unless "img" is given.
+DRAWINGS = [
+    ("residential", "20×30", "#7a3b2e", {"en": "Residential building on a 20 × 30 m plot", "ar": "عمارة سكنية على أرض 20 × 30 م"},
+     {"en": "Plans, elevation, section and working drawings, checked against the Egyptian building law regulations",
+      "ar": "مساقط وواجهة وقطاع ولوحات تنفيذية، مفحوصة على اللائحة التنفيذية لقانون البناء"},
+     [("project_20x30_ground_floor", {"en": "Ground floor plan", "ar": "مسقط الدور الأرضي"}, None),
+      ("project_20x30_typical_floor", {"en": "Typical floor plan, 3 bedrooms", "ar": "مسقط الدور المتكرر، 3 غرف نوم"}, None),
+      ("project_20x30_typical_floor_2bed", {"en": "Typical floor plan, 2 bedrooms (option A)", "ar": "مسقط الدور المتكرر، غرفتا نوم (بديل A)"}, None),
+      ("project_20x30_typical_floor_2bed_B", {"en": "Typical floor plan, 2 bedrooms (option B)", "ar": "مسقط الدور المتكرر، غرفتا نوم (بديل B)"}, None),
+      ("project_20x30_typical_floor_elevation_section", {"en": "Elevation and section, 3 bedrooms", "ar": "الواجهة والقطاع، 3 غرف نوم"}, None),
+      ("project_20x30_typical_floor_2bed_B_elevation_section", {"en": "Elevation and section, 2 bedrooms (option B)", "ar": "الواجهة والقطاع، غرفتا نوم (بديل B)"}, None),
+      ("project_20x30_typical_floor_working_A", {"en": "Working drawing, apartment A, 3 bedrooms", "ar": "لوحة تنفيذية للشقة A، 3 غرف نوم"}, None),
+      ("project_20x30_typical_floor_2bed_B_working_A", {"en": "Working drawing, apartment A, 2 bedrooms (option B)", "ar": "لوحة تنفيذية للشقة A، غرفتا نوم (بديل B)"}, None)]),
+    ("library", "L", "#2c6a96", {"en": "Public library", "ar": "مكتبة عامة"},
+     {"en": "Ground and first floor plans at 1:200", "ar": "مسقطا الدور الأرضي والأول بمقياس 1:200"},
+     [("Library_GF_FF_Plans", {"en": "Ground and first floor plans", "ar": "مسقطا الدور الأرضي والأول"}, "Preview_Both_Plans_colour")]),
+    ("cultural-centre", "C", "#047857", {"en": "Cultural centre", "ar": "مركز ثقافي"},
+     {"en": "Ground and first floor plans at 1:200", "ar": "مسقطا الدور الأرضي والأول بمقياس 1:200"},
+     [("Cultural_Centre_GF_FF_Plans", {"en": "Ground and first floor plans", "ar": "مسقطا الدور الأرضي والأول"}, "Preview_Both_Plans_colour")]),
+]
+
+
+def build_drawings(profile):
+    site = profile.get("site_url", "").rstrip("/")
+    name_en = pick(profile["name"], "en")
+    sections = ""
+    for slug, _, _, title, desc, sheets in DRAWINGS:
+        folder = ROOT / "root" / "drawings" / slug
+        cards = ""
+        for stem, st, img in sheets:
+            pdfs = sorted(f.name for f in folder.glob(stem + "*.pdf") if f.name == stem + ".pdf" or re.fullmatch(re.escape(stem) + r"_A\d_.+\.pdf", f.name))
+            links = "".join(f'<a class="btn btn-sm{" btn-primary" if i == 0 else ""}" href="{slug}/{esc(f)}" target="_blank" rel="noopener">'
+                            f'PDF{" " + esc(f[len(stem):-4].strip("_").replace("_", " ")) if f[len(stem):-4] else ""}</a>'
+                            for i, f in enumerate(pdfs))
+            links += f'<a class="btn btn-sm" href="{slug}/{esc(stem)}.dxf" download>DXF</a>'
+            png = f"{slug}/{esc(img or stem)}.png"
+            cards += (f'<figure class="card dwg-card"><a href="{png}" target="_blank" rel="noopener">'
+                      f'<img src="{png}" alt="{esc(st["en"])}" loading="lazy"></a>'
+                      f'<figcaption><b>{bi(st)}</b><span class="actions">{links}</span></figcaption></figure>')
+        sections += (f'<section class="wrap" id="{slug}"><h2>{bi(title)}</h2><p class="lead">{bi(desc)}</p>'
+                     f'<div class="dwg-grid">{cards}</div></section>')
+    lead = {"en": "Architectural drawings to view, print or open in AutoCAD. Every sheet has a PDF to print and a DXF file to edit.",
+            "ar": "رسومات معمارية للعرض أو الطباعة أو الفتح على AutoCAD. لكل لوحة ملف PDF للطباعة وملف DXF للتعديل."}
+    style = ('<style>.dwg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}'
+             '.dwg-card{margin:0;display:flex;flex-direction:column}.dwg-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}'
+             '.dwg-card figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.dwg-card .actions{display:flex;flex-wrap:wrap;gap:6px}</style>')
+    body = f"""
+<main>
+{page_hero("drawings")}
+<section class="wrap"><p class="lead">{bi(lead)}</p></section>
+{sections}
+</main>"""
+    desc = ("Architectural drawings with PDF and DXF downloads: a residential building on a 20 x 30 m plot, a public library and a cultural centre. | "
+            "رسومات معمارية بصيغ PDF وDXF: عمارة سكنية على أرض 20 × 30 م، ومكتبة عامة، ومركز ثقافي.")
+    kws = ["architectural drawings", "DXF", "AutoCAD", "floor plans", "working drawings", "residential building", "library plan", "cultural centre plan",
+           "رسومات معمارية", "مساقط", "لوحات تنفيذية", "عمارة سكنية", "أوتوكاد"]
+    AR_META.setdefault("drawings", (f"رسومات معمارية بصيغ PDF وDXF | {pick(profile['name'], 'ar')}",
+                                    "مساقط وواجهات وقطاعات ولوحات تنفيذية لعمارة سكنية ومكتبة عامة ومركز ثقافي، للعرض والطباعة والتعديل على AutoCAD."))
+    write_page("drawings", layout(profile, f"Architectural Drawings: Plans, Sections and Working Drawings (PDF, DXF) | {name_en}", desc,
+                                  body, "../", site + "/drawings/", style, "", "drawings", kws))
+    return [site + "/drawings/"]
 
 
 def build_pages(profile, papers, cards):
@@ -1902,6 +1977,8 @@ def build_tools(profile):
                 '<i style="background:#b5583a;flex:10"></i><i style="background:#9cc7e8;flex:3"></i></span>')
     shade = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M14 8V36M14 64V92"/><path d="M14 36H70" style="stroke-width:5"/>'
              '<path d="M70 36L16 62" style="stroke-dasharray:5 4"/></svg></span>')
+    matrix = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="30" cy="30" r="13"/><circle cx="72" cy="34" r="10"/>'
+              '<circle cx="46" cy="72" r="15"/><path d="M41 38L37 59M62 40L54 59M43 30H62"/></svg></span>')
     render = ('<span class="tool-art" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="72" cy="26" r="9"/>'
               '<path d="M22 84V44H58V84M58 84V60H78V84"/><path d="M6 84H94" class="ta-floor"/></svg></span>')
     tools = [
@@ -1929,6 +2006,9 @@ def build_tools(profile):
         ("render-prompt/", render, {"en": "AI render prompt builder for architecture", "ar": "منشئ برومبت الرندر المعماري بالذكاء الاصطناعي"},
          {"en": "Pick weather, time, sun angle, materials, camera, style and context, and copy a ready prompt for Midjourney, Leonardo or Stable Diffusion in Arabic, English and French.",
           "ar": "اختر الطقس والوقت وزاوية الشمس والخامات والكاميرا والأسلوب والمحيط، وانسخ برومبت جاهز لـ Midjourney أو Leonardo أو Stable Diffusion بالعربية والإنجليزية والفرنسية."}),
+        ("residential-matrix/", matrix, {"en": "Residential space matrix", "ar": "مصفوفة علاقات الفراغات السكنية"},
+         {"en": "Adjacency matrix and bubble diagram for apartments and residential buildings, with minimum areas, heights and openings from the Egyptian building law regulations and a ventilation and patio check.",
+          "ar": "مصفوفة العلاقات ومخطط الفقاعات للشقة والعمارة السكنية، مع الحد الأدنى للمساحات والارتفاعات والفتحات من اللائحة التنفيذية لقانون البناء، وفحص التهوية والمنور."}),
         ("u-value/#materials", table, {"en": "Thermal properties of building materials", "ar": "الخصائص الحرارية لمواد البناء"},
          {"en": "Density, thermal conductivity and thermal resistance of the main building materials in Egypt and the Arab world.",
           "ar": "الكثافة ومعامل التوصيل الحراري والمقاومة الحرارية لأهم مواد البناء في مصر والوطن العربي."}),
@@ -1946,7 +2026,7 @@ def build_tools(profile):
     author = {"@type": "Person", "name": name_en, "url": site + "/"}
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Free tools for architecture students",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u, "name": n} for i, (u, n) in enumerate(
-              ([(ae_url, "AridEnvelope wall economic performance dashboard")] if AE_READY else []) + [(p_url, "Sun path and shadow calculator"), (sd_url, "Shading device designer"), (pb_url, "Paneled beam calculator"), (wf_url, "Waffle slab calculator"), (s_url, "Stair design calculator"), (u_url, "Wall U-value calculator"), (rp_url, "AI render prompt builder"),
+              ([(ae_url, "AridEnvelope wall economic performance dashboard")] if AE_READY else []) + [(p_url, "Sun path and shadow calculator"), (sd_url, "Shading device designer"), (pb_url, "Paneled beam calculator"), (wf_url, "Waffle slab calculator"), (s_url, "Stair design calculator"), (u_url, "Wall U-value calculator"), (rp_url, "AI render prompt builder"), (site + "/tools/residential-matrix/", "Residential space matrix"),
                (u_url + "#materials", "Thermal properties of building materials")])], "author": author}
     head = redirect + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     desc = ("Free sun path, paneled beam, waffle slab, stair design and wall U-value calculators for architecture students, with a table of the thermal "
@@ -1957,7 +2037,7 @@ def build_tools(profile):
            "خصائص مواد البناء", "مواد البناء في مصر", "طلاب العمارة"]
     write_page("tools", layout(profile, f'Free Tools for Architecture Students: Sun Path, Paneled Beam, Waffle Slab, Stair & U-value Calculators | {name_en}', desc,
                                body, "../", site + "/tools/", head, "", "tools", kws))
-    return [site + "/tools/", *([ae_url] if AE_READY else []), p_url, sd_url, pb_url, pb_url.replace("_EN.html", "_AR.html"), wf_url, wf_url.replace("_EN.html", "_AR.html"), s_url, u_url, rp_url]
+    return [site + "/tools/", *([ae_url] if AE_READY else []), p_url, sd_url, pb_url, pb_url.replace("_EN.html", "_AR.html"), wf_url, wf_url.replace("_EN.html", "_AR.html"), s_url, u_url, rp_url, site + "/tools/residential-matrix/"]
 
 
 def build_courses(profile):
@@ -2047,6 +2127,12 @@ def write_search_index(profile, papers):
         add("tool", "tools/render-prompt/", {"en": "AI render prompt builder", "ar": "منشئ برومبت الرندر بالذكاء الاصطناعي"},
             ["render", "AI render", "prompt", "prompt builder", "Midjourney", "weather", "time of day", "golden hour", "sun angle", "materials", "facade", "Leonardo", "Stable Diffusion", "negative prompt", "camera angle",
              "رندر", "إظهار معماري", "برومبت", "ذكاء اصطناعي", "الطقس", "الساعة الذهبية", "زاوية الشمس", "الخامات", "الواجهة"])
+        add("tool", "tools/residential-matrix/", {"en": "Residential space matrix", "ar": "مصفوفة علاقات الفراغات السكنية"},
+            ["adjacency matrix", "bubble diagram", "apartment", "residential building", "space planning", "minimum area", "natural ventilation", "patio", "building law",
+             "مصفوفة العلاقات", "مخطط الفقاعات", "شقة", "عمارة سكنية", "الحد الأدنى للمساحات", "التهوية الطبيعية", "منور", "قانون البناء", "اللائحة التنفيذية"])
+        add("page", "drawings/", {"en": "Architectural drawings", "ar": "الرسومات المعمارية"},
+            ["drawings", "plans", "DXF", "PDF", "working drawings", "library", "cultural centre", "residential",
+             "رسومات", "مساقط", "لوحات تنفيذية", "مكتبة", "مركز ثقافي", "عمارة سكنية"])
         add("tool", "tools/stairs/", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
             ["stairs", "staircase", "riser", "tread", "سلم", "سلالم", "درج", "قائمة", "نائمة", "بسطة"])
         add("tool", "tools/u-value/", {"en": "Wall U-value calculator", "ar": "حاسبة العزل الحراري للحائط (معامل U)"},
@@ -2194,6 +2280,7 @@ def main():
 
     urls += build_tools(profile)
     urls += build_courses(profile)
+    urls += build_drawings(profile)
     write_search_index(profile, papers)
 
     site = profile.get("site_url", "").rstrip("/")
