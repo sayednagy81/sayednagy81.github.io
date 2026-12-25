@@ -89,6 +89,46 @@ var T = {
   '<p><b>Preliminary design aid — not a code-compliance, energy-simulation or engineering certification tool.</b> Results must be reviewed by a qualified designer and checked against the applicable Egyptian code and project requirements.</p><ul><li><b>Sun position:</b> NOAA Solar Calculator algorithm (after Meeus), verified against NREL SPA (pvlib): max difference 0.006° altitude, 0.023° azimuth over 63 test cases (incl. Cairo, Alexandria, Aswan).</li><li><b>Angles:</b> HSA = sun azimuth − facade azimuth; VSA (profile angle) = atan(tan altitude / cos HSA). Facade azimuth = azimuth of the outward normal of each plan edge, relative to <i>true</i> north.</li><li><b>Overhang:</b> shaded window height = P·tan(VSA) − gap (full-width overhang). <b>Fins:</b> shaded width = Dv·|sin φ − cos φ·tan HSA| (spacing = window module, full-height fins, φ = tilt). <b>Egg-crate:</b> sunlit fraction = (1 − overhang shaded) × (1 − fins shaded). These closed forms were checked against independent ray-casting (max error 0.9% over 400 random geometries).</li><li><b>Metric:</b> hourly direct-beam energy on the window plane (DNI·cos incidence, from the EPW) during <i>occupied</i> hours, split into overheated hours (to be blocked) and cool hours (to be kept). Sun position at mid-hour of each EPW hour (local standard time). The recommendation is the smallest device meeting both goals.</li><li><b>Overheated hours:</b> fixed dry-bulb threshold (default 26 °C is an assumption, not a code value) or adaptive upper limit 0.31·T̄ + 21.3 °C using the monthly mean as a proxy for the running-mean outdoor temperature (ASHRAE 55 is formally for naturally ventilated spaces with 10–33.5 °C means).</li><li><b>Floors and surroundings:</b> sun angles are the same on every floor. Floors differ only through obstructions you enter (opposite buildings/trees, modelled as an infinite wall at a given height and distance): direct sun below the obstruction elevation angle (seen from the window mid-height) is removed. Without obstructions all floors give identical results; trees and irregular obstructions are not modelled.</li><li><b>Large-scale details:</b> the plan and section are drawn from your inputs at the same assumptions as the calculation (glass plane = facade plane, projections measured from it, fins at both jambs, overhang full-width plus the side extension). Dashed rays show the typical (energy-weighted median) profile angle of the overheated and cool-period sun through the overhang tip. Frames, slab edges, brackets and thicknesses of devices are schematic.</li><li><b>When no device is recommended:</b> a facade is skipped if its overheated direct beam is below 10 kWh/m² or below 10% of the sunniest facade. <b>Side extension</b> = P·tan(HSA covering 90% of the overheated beam energy, max 60°). Fin tilt is limited to ±45°.</li><li><b>Manual mode</b> uses a clear-sky (Meinel) direct beam — it over-estimates real sun hours; prefer an EPW.</li></ul><p><b>Not modelled:</b> diffuse and reflected radiation, glass properties, window recess, device thickness and slat spacing, finite device edges (use the suggested side extension), shading by the building\'s own wings, neighbouring buildings and trees, terrain, daylight/glare/view and ventilation effects, weekends, Egyptian daylight-saving time (EPW is in standard time), and cost/structure. The shading target and retention are design goals you choose, not code limits.</p>',
   '<p><b>أداة مساعدة للتصميم المبدئي — وليست أداة للتحقق من اشتراطات الكود أو لمحاكاة الطاقة أو لاعتماد هندسي.</b> يجب أن يراجع النتائج مصمم مؤهل وأن تُطابق مع الكود المصري المعمول به ومتطلبات المشروع.</p><ul><li><b>موضع الشمس:</b> خوارزمية NOAA (وفق Meeus) وقد جرى التحقق منها مقابل NREL SPA (عبر pvlib): أقصى فرق 0.006° في الارتفاع و0.023° في السمت على 63 حالة (منها القاهرة والإسكندرية وأسوان).</li><li><b>الزوايا:</b> HSA = سمت الشمس − سمت الواجهة؛ VSA (زاوية القطاع) = atan(tan الارتفاع / cos HSA). سمت الواجهة هو سمت العمودي الخارجي على كل ضلع بالنسبة للشمال <i>الحقيقي</i>.</li><li><b>الكاسر الأفقي:</b> ارتفاع الجزء المظلل من الشباك = P·tan(VSA) − المسافة (بعرض كامل). <b>الزعانف:</b> العرض المظلل = Dv·|sin φ − cos φ·tan HSA| (التباعد = مديول الشباك، زعانف بكامل الارتفاع، φ = الميل). <b>الشبكي:</b> الجزء المشمس = (1 − المظلل بالأفقي) × (1 − المظلل بالزعانف). جرى التحقق من هذه الصيغ بتتبع أشعة مستقل (أقصى خطأ 0.9% على 400 هندسة عشوائية).</li><li><b>المقياس:</b> طاقة الإشعاع المباشر الساعية على مستوى الشباك (DNI·cos زاوية السقوط من ملف EPW) خلال ساعات <i>الإشغال</i>، مقسمة إلى ساعات حارة (يُراد حجبها) وساعات معتدلة (يُراد الاحتفاظ بها). موضع الشمس عند منتصف كل ساعة (بالتوقيت المحلي القياسي). التوصية هي أصغر كاسر يحقق الهدفين.</li><li><b>الساعات الحارة:</b> حد ثابت لدرجة الحرارة (الافتراضي 26°م افتراض وليس قيمة كودية) أو الحد الأعلى التكيفي 0.31·متوسط الشهر + 21.3°م بوصف متوسط الشهر بديلاً عن المتوسط المتحرك (ASHRAE 55 رسمياً للفراغات المهواة طبيعياً ومتوسطات 10–33.5°م).</li><li><b>الأدوار والمحيط:</b> زوايا الشمس واحدة في كل الأدوار، وتختلف الأدوار فقط بالعوائق التي تدخلها (مبانٍ أو أشجار مقابلة تُمثَّل كحائط لانهائي بارتفاع وبعد محددين): تُحجب الشمس المباشرة تحت زاوية ارتفاع العائق كما تُرى من منتصف الشباك. بدون عوائق تتطابق نتائج كل الأدوار؛ ولا تُمثَّل الأشجار أو العوائق غير المنتظمة.</li><li><b>التفاصيل بمقياس كبير:</b> يُرسم المسقط والقطاع من مدخلاتك وبنفس افتراضات الحساب (مستوى الزجاج = مستوى الواجهة وتُقاس منه البروزات، الزعانف عند جانبي الفتحة، الكاسر الأفقي بكامل العرض مع الامتداد الجانبي). تُظهر الخطوط المتقطعة زاوية القطاع النموذجية (الوسيط الموزون بالطاقة) للشمس الحارة والمعتدلة المارة بطرف الكاسر. الإطارات وحواف البلاطات والمساند وسماكة الكاسرات تخطيطية.</li><li><b>متى لا يُوصى بكاسر:</b> تُهمل الواجهة إذا كان الإشعاع المباشر الحار عليها أقل من 10 كيلوواط ساعة/م² أو أقل من 10% من أكثر الواجهات تعرضاً للشمس. <b>الامتداد الجانبي</b> = P·tan(زاوية HSA التي تغطي 90% من طاقة الإشعاع الحار، بحد أقصى 60°). ميل الزعانف محدود بـ ±45°.</li><li><b>الوضع اليدوي</b> يستخدم إشعاعاً مباشراً لسماء صافية (Meinel) وهو يبالغ في ساعات الشمس الفعلية؛ فضّل ملف EPW.</li></ul><p><b>غير مُمثَّل في النموذج:</b> الإشعاع المنتشر والمنعكس، خصائص الزجاج، عمق تراجع الشباك داخل الحائط، سماكة الكاسر وتباعد الشرائح، حواف الكاسر المحدودة (استخدم الامتداد الجانبي المقترح)، تظليل أجنحة المبنى لبعضها، المباني المجاورة والأشجار، التضاريس، الإضاءة الطبيعية والانبهار والمنظر والتهوية، العطلات الأسبوعية، التوقيت الصيفي المصري (ملف EPW بالتوقيت القياسي)، التكلفة والإنشاء. هدف الخفض ونسبة الاحتفاظ أهداف تصميمية تختارها أنت وليست حدوداً كودية.</p>']
 };
+Object.assign(T, {
+ s1: ['1. City and building plan', '١. المدينة والمسقط الأفقي للمبنى'], city: ['City (built-in climate data)', 'المدينة (بيانات مناخ جاهزة)'],
+ pmode: ['Building shape', 'شكل المبنى'], pRect: ['Rectangle', 'مستطيل'], pPoly: ['Corner coordinates', 'إحداثيات الأركان'],
+ cOwn: ['Other: upload my own EPW file', 'أخرى: رفع ملف EPW خاص بي'], cMan: ['Other: manual latitude (no weather file)', 'أخرى: خط عرض يدوي (بدون ملف طقس)'],
+ sFW: ['2. Floor and window', '٢. الدور والشباك'], s4: ['3. Results per facade', '٣. النتائج لكل واجهة'], Sp: ['Window width (m)', 'عرض الشباك (م)'],
+ planHelp: ['Each wall of the plan is treated as a facade. Walls are drawn as the thick outline; the inside is empty floor.', 'كل حائط في المسقط يُعامل كواجهة. تُرسم الحوائط بخط سميك والداخل فراغ.'],
+ simpleHelp: ['Everything else uses safe defaults for schools in Egypt. You can change them in Appendix A.', 'كل ما عدا ذلك يعتمد قيمًا افتراضية مناسبة للمدارس في مصر، ويمكن تغييرها من الملحق أ.'],
+ appT: ['Appendices', 'الملحقات'], appA: ['Appendix A — Advanced settings (the defaults suit most uses)', 'الملحق أ — إعدادات متقدمة (القيم الافتراضية تناسب أغلب الحالات)'],
+ appAhelp: ['Change these only if you know why. The results update immediately. If a value here is invalid, this section opens by itself.', 'غيّر هذه القيم فقط إذا كنت تعرف سببها. تتحدث النتائج فورًا، وإذا كانت قيمة هنا غير صحيحة يُفتح هذا القسم تلقائيًا.'],
+ goals: ['Design goals and limits', 'أهداف التصميم وحدوده'], geo: ['Window and storey details', 'تفاصيل الشباك والدور'],
+ s5: ['Appendix C — Method and limitations', 'الملحق ج — المنهج والقيود'], appB: ['Appendix B — What this version changed and how to read the results', 'الملحق ب — ما الذي تغيّر في هذه النسخة وكيف تقرأ النتائج'],
+ appD: ['Appendix D — Climate data and credits', 'الملحق د — بيانات المناخ والمصادر'],
+ loadingCity: ['Loading climate data…', 'جارٍ تحميل بيانات المناخ…'], eCity: ['The climate data for this city could not be loaded. Check your connection or upload an EPW file.', 'تعذّر تحميل بيانات المناخ لهذه المدينة. تحقّق من الاتصال أو ارفع ملف EPW.'],
+ appBHtml: [
+  '<ul><li><b>Simple first screen:</b> choose the city, the building shape and size, the number of floors, the floor to design for and the window size. Everything else (overheating threshold, school hours and holidays, design goals, floor height, sill, wall thickness, opposite buildings) is in Appendix A with defaults suited to schools in Egypt.</li><li><b>Built-in climate:</b> typical-year weather for ten Egyptian cities is included, so no file is needed. You can still upload your own EPW file or use manual mode.</li><li><b>Plan drawing:</b> the building is drawn as a floor plan (walls as a thick outline, empty inside), not as a solid block. Each wall is a facade.</li><li><b>Reading a result card:</b> the recommendation says which device (overhang, vertical fins or egg-crate), its size in metres and the fin angle. “Cut” is the share of the unwanted (overheated-hours) direct sun that is blocked; “kept” is the share of cool-period sun (winter) that still reaches the window. HSA/VSA are the horizontal and vertical shadow angles. The plan and section show where the device sits relative to the window, and the table shows each floor.</li><li><b>When it says “no device needed”</b> the facade receives little unwanted direct sun, usually the north facade in Egypt.</li></ul>',
+  '<ul><li><b>شاشة أولى بسيطة:</b> اختر المدينة وشكل المبنى ومقاسه وعدد الأدوار والدور المطلوب التصميم له ومقاس الشباك. وكل ما عدا ذلك (حد السخونة، ساعات الدراسة والإجازات، أهداف التصميم، ارتفاع الدور والجلسة، سمك الحائط، المباني المقابلة) موجود في الملحق أ بقيم افتراضية مناسبة للمدارس في مصر.</li><li><b>مناخ جاهز:</b> بيانات طقس لسنة نموذجية لعشر مدن مصرية مدمجة، فلا حاجة لرفع ملف. ويمكنك رفع ملف EPW خاص بك أو استخدام الوضع اليدوي.</li><li><b>رسم المسقط:</b> يُرسم المبنى كمسقط أفقي (الحوائط بخط سميك والداخل فراغ) وليس ككتلة مصمتة، وكل حائط يُعد واجهة.</li><li><b>كيف تقرأ بطاقة النتيجة:</b> تذكر التوصية نوع الكاسر (أفقي أو زعانف رأسية أو شبكي) ومقاسه بالمتر وزاوية الزعانف. «الخفض» هو نسبة الشمس المباشرة غير المرغوبة (في الساعات الحارة) التي يمنعها الكاسر، و«المحتفظ به» هو نسبة شمس الفترة المعتدلة (الشتاء) التي ما زالت تصل إلى الشباك. HSA وVSA هما زاويتا الظل الأفقية والرأسية. ويبيّن المسقط والقطاع موضع الكاسر بالنسبة للشباك، ويعرض الجدول كل دور.</li><li><b>عند ظهور «لا حاجة لكاسر»</b> فالواجهة تتلقى شمسًا مباشرة غير مرغوبة قليلة، وغالبًا هي الواجهة الشمالية في مصر.</li></ul>'],
+ appDHtml: [
+  '<p>Built-in climate files are typical meteorological years (TMYx 2009–2023) from <b>climate.onebuilding.org</b> (Climate.OneBuilding.Org, Greg Mowat/ Big Ladder Software ecosystem), licensed <b>CC BY 4.0</b>. Only the dry-bulb temperature and direct normal irradiance for 8760 hours were kept, in compact form. Stations: Cairo Intl. Airport, Helwan, Alexandria (Nozha) Intl. Airport, Aswan Intl. Airport, Luxor Intl. Airport, Sohag Airport, Asyut Intl. Airport, Hurghada Intl. Airport, Mersa Matruh Airport and Port Said Airport. The weather station may differ from your site (microclimate, urban heat island), so use your own EPW file when you have one.</p>',
+  '<p>ملفات المناخ الجاهزة هي سنوات أرصاد نموذجية (TMYx 2009–2023) من موقع <b>climate.onebuilding.org</b> ومرخّصة بترخيص <b>CC BY 4.0</b>. احتُفظ فقط بدرجة حرارة الهواء والإشعاع الشمسي المباشر العمودي لـ 8760 ساعة بصيغة مضغوطة. المحطات: مطار القاهرة الدولي، حلوان، مطار الإسكندرية (النزهة)، مطار أسوان الدولي، مطار الأقصر الدولي، مطار سوهاج، مطار أسيوط الدولي، مطار الغردقة الدولي، مطار مرسى مطروح، ومطار بورسعيد. قد تختلف محطة الأرصاد عن موقعك (مناخ محلي وجزيرة حرارية حضرية)، فاستخدم ملف EPW الخاص بك إن توفر.</p>']
+});
+var CITIES = [['cairo', 'Cairo', 'القاهرة'], ['helwan', 'Helwan', 'حلوان'], ['alexandria', 'Alexandria', 'الإسكندرية'], ['aswan', 'Aswan', 'أسوان'], ['luxor', 'Luxor', 'الأقصر'],
+  ['sohag', 'Sohag', 'سوهاج'], ['asyut', 'Asyut', 'أسيوط'], ['hurghada', 'Hurghada', 'الغردقة'], ['matrouh', 'Mersa Matruh', 'مرسى مطروح'], ['portsaid', 'Port Said', 'بورسعيد']];
+var cityCache = {}, cityBusy = {}, cityErr = {};
+function isCity(v) { return CITIES.some(function (c) { return c[0] === v; }); }
+function climateBase() { var b = document.body && document.body.getAttribute('data-base'); return (b == null ? '' : b) + (EMB ? 'static/climate/' : 'climate/'); }
+function loadCity(id) {
+  if (cityCache[id] || cityBusy[id]) return; cityBusy[id] = true; cityErr[id] = false;
+  fetch(climateBase() + id + '.json').then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); }).then(function (j) {
+    var MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], hours = [], k = 0;
+    for (var m = 1; m <= 12; m++) for (var d = 1; d <= MD[m - 1]; d++) for (var h = 1; h <= 24; h++) { hours.push({ y: j.meta.year, m: m, d: d, h: h, t: j.t[k] == null ? null : j.t[k] / 10, dni: j.dni[k] }); k++; }
+    var meta = { city: j.meta.city, country: j.meta.country, lat: j.meta.lat, lon: j.meta.lon, tz: j.meta.tz, elev: j.meta.elev, year: j.meta.year };
+    cityCache[id] = { hours: hours, meta: meta, tab: null, name: j.en };
+  }).catch(function () { cityErr[id] = true; }).then(function () { cityBusy[id] = false; schedule(); });
+}
+function buildCities() {
+  var cur = $('csrc').value, h = '';
+  CITIES.forEach(function (c) { h += '<option value="' + c[0] + '">' + c[ar ? 2 : 1] + '</option>'; });
+  h += '<option value="epw">' + t('cOwn') + '</option><option value="manual">' + t('cMan') + '</option>';
+  $('csrc').innerHTML = h; $('csrc').value = cur || 'cairo'; if ($('csrc').selectedIndex < 0) $('csrc').value = 'cairo';
+}
 function t(k) { var v = T[k]; if (!v) return k; var s = v[ar ? 1 : 0]; for (var i = 1; i < arguments.length; i++) s = s.replace('{' + (i - 1) + '}', arguments[i]); return s; }
 function tl(k, lang) { return T[k][lang]; }
 function tf(k, lang) { var v = T[k][lang]; for (var i = 2; i < arguments.length; i++) v = v.replace('{' + (i - 2) + '}', arguments[i]); return v; }
@@ -131,7 +171,7 @@ function readCfg() {
     if (key) errs.plan.push(t(key)); else { poly = S.shape(mode, w, d, th); if (mode === 'circle') c.circle = { dia: w }; }
   }
   c.poly = poly;
-  c.src = $('csrc').value; c.cmode = $('cmode').value; c.thr = num('thr');
+  c.city = $('csrc').value; c.src = isCity(c.city) ? 'city' : c.city; c.cmode = $('cmode').value; c.thr = num('thr');
   c.occS = num('occS'); c.occE = num('occE'); c.dniMin = num('dni');
   c.occMonths = $$('.cm').map(function (e) { return e.checked; }); c.overMonths = $$('.om').map(function (e) { return e.checked; });
   var okOcc = c.occS >= 0 && c.occE <= 24 && c.occS < c.occE && c.dniMin >= 0 && c.occMonths.some(Boolean) && (c.cmode === 'adaptive' || (c.thr >= 0 && c.thr <= 60));
@@ -159,7 +199,8 @@ function readCfg() {
   c.errs = errs; c.ok = !errs.plan.length && !errs.clim.length && !errs.occ.length && !errs.win.length && !errs.flr.length;
   return c;
 }
-function showErrs(e) { $('e_plan').textContent = e.plan.join('\n'); $('e_clim').textContent = e.clim.join('\n'); $('e_occ').textContent = e.occ.join('\n'); $('e_win').textContent = e.win.join('\n'); $('e_flr').textContent = e.flr.join('\n'); }
+function showErrs(e) { if (e.occ.length || e.win.length || e.flr.length) $('advDet').open = true;
+  $('e_plan').textContent = e.plan.join('\n'); $('e_clim').textContent = e.clim.join('\n'); $('e_occ').textContent = e.occ.join('\n'); $('e_win').textContent = e.win.join('\n'); $('e_flr').textContent = e.flr.join('\n'); }
 
 /* ================= climate ================= */
 var epwData = null, epwErr = '';
@@ -177,6 +218,12 @@ $('epw').addEventListener('change', function (ev) {
 });
 var manCache = {};
 function getClimate(c) {
+  if (c.src === 'city') {
+    var cd = cityCache[c.city]; if (!cd) return null;
+    var locC = { lat: cd.meta.lat, lon: cd.meta.lon, tz: cd.meta.tz, year: cd.meta.year };
+    if (!cd.tab) cd.tab = S.sunTable(cd.hours, locC);
+    return { hours: cd.hours, tab: cd.tab, loc: locC, meta: cd.meta, epw: true, name: cd.name };
+  }
   if (c.src === 'epw') {
     if (!epwData) return null;
     var loc = { lat: epwData.meta.lat, lon: epwData.meta.lon, tz: epwData.meta.tz, year: epwData.meta.year };
@@ -200,6 +247,7 @@ function groupFacades(list) {
 }
 function recompute() {
   var c = readCfg(); st.cfg = c; showErrs(c.errs);
+  if (c.src === 'city' && c.ok && !cityCache[c.city]) { drawPlan(c, []); $('cards').innerHTML = ''; st.groups = []; if (cityErr[c.city]) { $('e_clim').textContent = t('eCity'); } else { $('climSum').textContent = t('loadingCity'); loadCity(c.city); } return; }
   if (c.src === 'epw' && !epwData) { $('e_clim').textContent = (epwErr || t('needEpw')); c.ok = false; }
   drawPlan(c, []);
   if (!c.ok) { $('cards').innerHTML = ''; $('climSum').textContent = ''; st.groups = []; return; }
@@ -209,7 +257,7 @@ function recompute() {
   var nOver = 0, nOcc = 0; cls.flags.forEach(function (f, i) { if (f.occ && clim.tab[i].alt > 0) { nOcc++; if (f.over) nOver++; } });
   if (clim.epw) {
     var thrTxt = c.cmode === 'adaptive' ? t('thrAdapt') : t('thrFix', c.thr);
-    $('climSum').textContent = t('clim', clim.meta.city || epwData.name, clim.meta.country, clim.loc.lat.toFixed(2), clim.loc.lon.toFixed(2), (clim.loc.tz >= 0 ? '+' : '') + clim.loc.tz, nOver, nOcc, thrTxt);
+    $('climSum').textContent = t('clim', clim.name || clim.meta.city || (epwData && epwData.name), clim.meta.country, clim.loc.lat.toFixed(2), clim.loc.lon.toFixed(2), (clim.loc.tz >= 0 ? '+' : '') + clim.loc.tz, nOver, nOcc, thrTxt);
   } else $('climSum').textContent = t('climMan', c.lat, c.lon, (c.tz >= 0 ? '+' : '') + c.tz, nOver);
   var fl = S.facades(c.poly, c.north);
   if (!fl.length) { $('e_plan').textContent = t('eNoFac'); $('cards').innerHTML = ''; return; }
@@ -258,7 +306,7 @@ function drawPlan(c, groups) {
   var minx = Math.min.apply(0, xs), maxx = Math.max.apply(0, xs), miny = Math.min.apply(0, ys), maxy = Math.max.apply(0, ys);
   var k = 190 / Math.max(maxx - minx, maxy - miny, 1), cx = 160 - (minx + maxx) / 2 * k, cy = 160 + (miny + maxy) / 2 * k;
   var X = function (x) { return cx + x * k; }, Y = function (y) { return cy - y * k; };
-  var s = '<rect width="320" height="320" fill="#f8fbfd"/><polygon points="' + p.map(function (v) { return X(v[0]).toFixed(1) + ',' + Y(v[1]).toFixed(1); }).join(' ') + '" fill="#cfe0e8" stroke="#1d5d77" stroke-width="2"/>';
+  var s = '<rect width="320" height="320" fill="#f8fbfd"/><polygon points="' + p.map(function (v) { return X(v[0]).toFixed(1) + ',' + Y(v[1]).toFixed(1); }).join(' ') + '" fill="#fff" stroke="#44525c" stroke-width="' + Math.max(4, Math.min(14, (c.tw || 0.25) * 2.2 * k)).toFixed(1) + '" stroke-linejoin="miter"/>';
   (c.circle ? circleArrows(c) : S.facades(p, c.north)).forEach(function (f) {
     var mx = (f.p1[0] + f.p2[0]) / 2, my = (f.p1[1] + f.p2[1]) / 2, ang = (f.az - c.north) * R, dx = Math.sin(ang), dy = Math.cos(ang);
     var x1 = X(mx), y1 = Y(my), x2 = x1 + dx * 26, y2 = y1 - dy * 26;
@@ -590,14 +638,14 @@ function applyLang() {
   if (!EMB) { document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr'; }
   $$('[data-i18n]').forEach(function (e) { var v = T[e.dataset.i18n]; if (v) e.textContent = v[ar ? 1 : 0]; });
   if (!EMB) { document.title = T.title[ar ? 1 : 0]; $('lang').textContent = ar ? 'English' : 'العربية'; }
-  $('method').innerHTML = T.methodHtml[ar ? 1 : 0]; fillMonthNames(); fillObsLabels(); buildFloorSel(); updateShapeLabels(); recompute();
+  $('method').innerHTML = T.methodHtml[ar ? 1 : 0]; $('appB').innerHTML = T.appBHtml[ar ? 1 : 0]; $('appD').innerHTML = T.appDHtml[ar ? 1 : 0]; buildCities(); fillMonthNames(); fillObsLabels(); buildFloorSel(); updateShapeLabels(); recompute();
 }
 if (EMB) document.addEventListener('langchange', function () { ar = document.documentElement.dataset.lang === 'ar'; applyLang(); });
 if ($('lang')) $('lang').addEventListener('click', function () { ar = !ar; try { localStorage.setItem('shade-lang', ar ? 'ar' : 'en'); } catch (e) {} applyLang(); });
 function toggles() {
   var pm = $('pmode').value, isPoly = pm === 'poly'; $('rectBox').hidden = isPoly; $('polyBox').hidden = !isPoly;
   $('rdBox').hidden = !(pm === 'rect' || pm === 'L' || pm === 'U' || pm === 'H'); $('rtBox').hidden = !(pm === 'L' || pm === 'U' || pm === 'H'); updateShapeLabels();
-  var man = $('csrc').value === 'manual'; $('manBox').hidden = !man; $('epwBox').hidden = man; $('critBox').hidden = man;
+  var cv = $('csrc').value, man = cv === 'manual'; $('manBox').hidden = !man; $('epwBox').hidden = cv !== 'epw'; $('critBox').hidden = man;
   $('thrBox').hidden = $('cmode').value === 'adaptive';
 }
 buildObs(); $('nfl').addEventListener('change', buildFloorSel); $('nfl').addEventListener('input', buildFloorSel);

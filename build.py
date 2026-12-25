@@ -1786,9 +1786,9 @@ SHADING_FAQ = [
     ({"en": "What does the tool calculate?", "ar": "ماذا تحسب الأداة؟"},
      {"en": "For each facade of your building plan it computes the sun's horizontal and vertical shadow angles (HSA and VSA) from an EPW weather file, finds when the sun is unwanted (overheated hours) and recommends the smallest overhang, vertical fins or egg-crate that blocks most of that sun while keeping winter sun.",
       "ar": "لكل واجهة من مسقط المبنى تحسب الأداة زاويتي الظل الأفقية والرأسية (HSA وVSA) اعتمادًا على ملف طقس EPW، وتحدد الساعات التي لا نريد فيها الشمس (ساعات الحرارة الزائدة)، ثم توصي بأصغر كاسر أفقي أو رأسي أو شبكي يمنع معظم هذه الشمس مع الإبقاء على شمس الشتاء."}),
-    ({"en": "Where do I get an EPW file for an Egyptian city?", "ar": "من أين أحصل على ملف EPW لمدينة مصرية؟"},
-     {"en": "Typical-year EPW files for Cairo, Alexandria, Aswan and other Egyptian stations are published free at climate.onebuilding.org (and by the US Department of Energy at energyplus.net/weather). The tool does not bundle weather data; you upload the file and it never leaves your browser.",
-      "ar": "تتوفر ملفات EPW لسنة نموذجية للقاهرة والإسكندرية وأسوان ومحطات مصرية أخرى مجانًا على climate.onebuilding.org (وعلى energyplus.net/weather). لا تتضمن الأداة بيانات طقس، وإنما ترفع الملف ولا يغادر متصفحك."}),
+    ({"en": "Do I need a weather file?", "ar": "هل أحتاج إلى ملف طقس؟"},
+     {"en": "No. Typical-year climate data for Cairo, Helwan, Alexandria, Aswan, Luxor, Sohag, Asyut, Hurghada, Mersa Matruh and Port Said is built in (TMYx 2009–2023 from climate.onebuilding.org, CC BY 4.0). For another place you can upload your own EPW file, which never leaves your browser, or use the manual latitude mode.",
+      "ar": "لا. بيانات المناخ لسنة نموذجية للقاهرة وحلوان والإسكندرية وأسوان والأقصر وسوهاج وأسيوط والغردقة ومرسى مطروح وبورسعيد مدمجة في الأداة (TMYx 2009–2023 من climate.onebuilding.org بترخيص CC BY 4.0). ولمكان آخر يمكنك رفع ملف EPW خاص بك ولا يغادر متصفحك، أو استخدام الوضع اليدوي بخط العرض."}),
     ({"en": "How is the overheated period decided?", "ar": "كيف تُحدد فترة الحرارة الزائدة؟"},
      {"en": "By default an hour is overheated when the dry-bulb temperature exceeds 26 °C during occupied hours (8–16 h, July and August excluded as school holidays). You can switch to an adaptive-comfort limit or edit the threshold, hours and months. These defaults are design assumptions, not values from the Egyptian code.",
       "ar": "افتراضيًا تُعد الساعة حارة إذا تجاوزت درجة حرارة الهواء 26 °م خلال ساعات الاستخدام (8–16، مع استبعاد يوليو وأغسطس كعطلة دراسية). يمكنك التحويل إلى حد الراحة التكيفي أو تعديل الحد والساعات والأشهر. هذه القيم افتراضات تصميمية وليست قيمًا من الكود المصري."}),
@@ -1824,8 +1824,8 @@ def build_shading_page(profile):
     url = site + "/tools/shading-devices/"
     image = render_share_card(profile, "shading-devices", shading_share_card(profile))
     panels = (ROOT / "tools" / "shading-devices-src" / "panels.html").read_text(encoding="utf-8")
-    intro = {"en": "Design horizontal and vertical sun-shading devices for educational buildings in Egypt. Enter the building plan (a ready-made shape or corner coordinates), the floor and your city's EPW climate file, and get the horizontal and vertical shadow angles, the recommended overhang, fin or egg-crate size for each facade, a shading mask on the sun-path chart, large-scale plan and section drawings of the window, and a printable bilingual report.",
-             "ar": "صمّم الكاسرات الأفقية والرأسية للمباني التعليمية في مصر. أدخل مسقط المبنى (شكلًا جاهزًا أو إحداثيات الأركان) والدور وملف مناخ مدينتك EPW، فتحصل على زوايا الظل الأفقية والرأسية، ومقاس الكاسر الأفقي أو الرأسي أو الشبكي الموصى به لكل واجهة، وقناع التظليل على مخطط مسار الشمس، ورسومات مسقط وقطاع بمقياس كبير للشباك، وتقريرًا مطبوعًا بالعربية والإنجليزية."}
+    intro = {"en": "Design horizontal and vertical sun-shading devices for educational buildings in Egypt. Choose your city (climate data for ten Egyptian cities is built in), the building plan (a ready-made shape or corner coordinates) and the floor, and get the horizontal and vertical shadow angles, the recommended overhang, fin or egg-crate size for each facade, a shading mask on the sun-path chart, large-scale plan and section drawings of the window, and a printable bilingual report.",
+             "ar": "صمّم الكاسرات الأفقية والرأسية للمباني التعليمية في مصر. اختر مدينتك (بيانات المناخ لعشر مدن مصرية مدمجة) ومسقط المبنى (شكلًا جاهزًا أو إحداثيات الأركان) والدور، فتحصل على زوايا الظل الأفقية والرأسية، ومقاس الكاسر الأفقي أو الرأسي أو الشبكي الموصى به لكل واجهة، وقناع التظليل على مخطط مسار الشمس، ورسومات مسقط وقطاع بمقياس كبير للشباك، وتقريرًا مطبوعًا بالعربية والإنجليزية."}
     related = [
         (f"{base}tools/sun-path/", {"en": "Sun path and shadow calculator", "ar": "حاسبة مسار الشمس والظلال"}),
         (f"{base}tools/u-value/", {"en": "Wall U-value and thermal insulation calculator", "ar": "حاسبة معامل U والعزل الحراري للحوائط"}),
@@ -1850,7 +1850,7 @@ def build_shading_page(profile):
            "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
            "inLanguage": ["en", "ar"], "description": intro["en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
            "author": author, "featureList": ["Horizontal and vertical shadow angles (HSA, VSA)", "Overhang, fin and egg-crate sizing per facade",
-                                             "Shading mask on the sun-path chart", "Plan and section of the window with the device", "Bilingual printable report"]}
+                                             "Built-in climate data for ten Egyptian cities", "Shading mask on the sun-path chart", "Plan and section of the window with the device", "Bilingual printable report"]}
     if image:
         app["image"] = image
     ld = {"@context": "https://schema.org", "@graph": [app, faq_ld(SHADING_FAQ), {"@type": "BreadcrumbList", "itemListElement": [
