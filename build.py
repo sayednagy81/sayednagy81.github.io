@@ -14,6 +14,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
+import analytics
 import feeds
 
 ROOT = Path(__file__).parent
@@ -2330,6 +2331,7 @@ def main():
     print(f"sitemap: {len(all_urls)} URLs ({len(pairs)} Arabic copies)")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {site}/sitemap.xml\nSitemap: {site}/sitemap.txt\n",
                                     encoding="utf-8")
+    analytics.add(profile, OUT, SITE)  # last, so it does not change the pages' lastmod dates
     print(f"OK: built {len(papers)} paper page(s) into {OUT}")
 
 

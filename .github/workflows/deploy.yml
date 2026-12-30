@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python build.py
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
       # GitHub pauses scheduled workflows after 60 days without commits; re-enabling keeps the schedule alive
       - name: Keep schedule alive
         if: github.event_name == 'schedule'

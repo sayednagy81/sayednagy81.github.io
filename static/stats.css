@@ -1,0 +1,43 @@
+/* Visitor statistics side panel (static/stats.js); colours come from style.css */
+.vs-tab{position:fixed;inset-inline-end:0;top:50%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:12px 8px;border:1px solid var(--brass);border-inline-end:0;border-start-start-radius:12px;border-end-start-radius:12px;
+  background:var(--surface);color:var(--primary);font:600 .82rem/1.2 var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.vs-tab:hover{background:var(--brass-soft)}
+.vs-tab .ic{width:20px;height:20px}
+.vs-tab-text{writing-mode:vertical-rl}
+.vs-tab:focus-visible,.vs-panel button:focus-visible,.vs-panel a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.vs-panel{position:fixed;inset-block:0;inset-inline:auto 0;width:min(390px,100vw);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;
+  border:0;border-inline-start:3px solid var(--brass);border-radius:0;background:var(--bg);color:var(--text);box-shadow:0 0 40px rgba(0,0,0,.3);overflow-y:auto}
+.vs-panel::backdrop{background:rgba(11,26,51,.45)}
+.vs-panel[open]{animation:vs-in .22s ease-out}
+@keyframes vs-in{from{opacity:0;transform:translateX(24px)}}
+html[dir="rtl"] .vs-panel[open]{animation-name:vs-in-rtl}
+@keyframes vs-in-rtl{from{opacity:0;transform:translateX(-24px)}}
+@media (prefers-reduced-motion:reduce){.vs-panel[open]{animation:none}}
+.vs-in{padding:0 20px 28px}
+.vs-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.vs-head h2{margin:0;font-size:1.25rem}
+.vs-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.3rem;line-height:1;cursor:pointer}
+.vs-range{display:flex;gap:8px;margin:16px 0}
+.vs-range [aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.vs-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs-kpis>div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:.86rem}
+.vs-kpis b{display:block;font-family:var(--serif);font-size:1.9rem;line-height:1.25;color:var(--primary)}
+.vs-note{margin:10px 0 0;color:var(--muted);font-size:.8rem;line-height:1.6}
+.vs-panel section{margin-top:24px}
+.vs-panel h3{margin:0 0 10px;font-family:var(--sans)!important;font-size:.95rem}
+.vs-cols{display:flex;direction:ltr;height:84px;border-bottom:1px solid var(--line)}
+.vs-cols span{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}
+.vs-cols i{width:100%;max-width:24px;border-radius:3px 3px 0 0;background:var(--primary)}
+.vs-cols span:hover{background:var(--brass-soft)}
+.vs-cols span:hover i{background:var(--brass)}
+.vs-cap{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+.vs-cap b{color:var(--text)}
+.vs-bars{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vs-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.88rem;line-height:1.5}
+.vs-bars b{font-weight:600;font-variant-numeric:tabular-nums}
+.vs-name a{color:var(--text)}
+.vs-bars li>i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line)}
+.vs-bars li>i>i{display:block;height:100%;border-radius:3px;background:var(--primary)}
+@media (max-width:760px){.vs-tab{top:auto;bottom:18px;transform:none;padding:10px}.vs-tab-text{display:none}}
+@media print{.vs-tab{display:none}}
