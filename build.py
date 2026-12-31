@@ -50,7 +50,6 @@ UI = {
     "search_ph": ("Search papers, videos, articles…", "ابحث في الأبحاث والفيديوهات والمقالات…"),
     "search_hint": ("↑↓ to move · Enter to open · Esc to close", "↑↓ للتنقل · Enter للفتح · Esc للإغلاق"),
     "tools": ("Tools", "أدوات"),
-    "drawings": ("Drawings", "الرسومات"),
     "courses": ("Courses", "المقررات"),
     "quiz": ("Test yourself", "اختبر نفسك"),
     "questions": ("questions", "أسئلة"),
@@ -906,79 +905,7 @@ def home_tools():
     course += (f'<a class="card pcard" href="{COURSE3_URL}" target="_blank" rel="noopener"><span class="pbadge" style="background:#2c6a96">25</span>'
                f'<span><b>{bi(COURSE3_TITLE)}</b><small>{bi({"en": "Interactive units after Ching, a 3D lab and a quiz", "ar": "وحدات تفاعلية عن شينغ ومختبر ثلاثي الأبعاد واختبار"})}</small></span></a>')
     return (f'<section class="wrap"><h2>{ui("courses")}</h2><div class="pgrid">{course}</div></section>'
-            f'<section class="wrap"><h2>{bi({"en": "Free tools for students", "ar": "أدوات مجانية للطلاب"})}</h2><div class="pgrid">{items}</div></section>'
-            + home_drawings())
-
-
-def home_drawings():
-    items = "".join(f'<a class="card pcard" href="drawings/#{slug}"><span class="pbadge" style="background:{c}">{s}</span>'
-                    f'<span><b>{bi(t)}</b><small>{bi(d)}</small></span></a>' for slug, s, c, t, d, _ in DRAWINGS)
-    return (f'<section class="wrap"><h2>{ui("drawings")}</h2><div class="pgrid">{items}</div>'
-            f'<p class="center-row"><a class="btn" href="drawings/">{bi({"en": "All drawings →", "ar": "كل الرسومات ←"})}</a></p></section>')
-
-
-# Drawings gallery: files live in root/drawings/<slug>/ and are copied to dist as they are.
-# Each sheet: (file stem, title, [(label, file suffix)]). The PNG preview is <stem>.png unless "img" is given.
-DRAWINGS = [
-    ("residential", "20×30", "#7a3b2e", {"en": "Residential building on a 20 × 30 m plot", "ar": "عمارة سكنية على أرض 20 × 30 م"},
-     {"en": "Plans, elevation, section and working drawings, checked against the Egyptian building law regulations",
-      "ar": "مساقط وواجهة وقطاع ولوحات تنفيذية، مفحوصة على اللائحة التنفيذية لقانون البناء"},
-     [("project_20x30_ground_floor", {"en": "Ground floor plan", "ar": "مسقط الدور الأرضي"}, None),
-      ("project_20x30_typical_floor", {"en": "Typical floor plan, 3 bedrooms", "ar": "مسقط الدور المتكرر، 3 غرف نوم"}, None),
-      ("project_20x30_typical_floor_2bed", {"en": "Typical floor plan, 2 bedrooms (option A)", "ar": "مسقط الدور المتكرر، غرفتا نوم (بديل A)"}, None),
-      ("project_20x30_typical_floor_2bed_B", {"en": "Typical floor plan, 2 bedrooms (option B)", "ar": "مسقط الدور المتكرر، غرفتا نوم (بديل B)"}, None),
-      ("project_20x30_typical_floor_elevation_section", {"en": "Elevation and section, 3 bedrooms", "ar": "الواجهة والقطاع، 3 غرف نوم"}, None),
-      ("project_20x30_typical_floor_2bed_B_elevation_section", {"en": "Elevation and section, 2 bedrooms (option B)", "ar": "الواجهة والقطاع، غرفتا نوم (بديل B)"}, None),
-      ("project_20x30_typical_floor_working_A", {"en": "Working drawing, apartment A, 3 bedrooms", "ar": "لوحة تنفيذية للشقة A، 3 غرف نوم"}, None),
-      ("project_20x30_typical_floor_2bed_B_working_A", {"en": "Working drawing, apartment A, 2 bedrooms (option B)", "ar": "لوحة تنفيذية للشقة A، غرفتا نوم (بديل B)"}, None)]),
-    ("library", "L", "#2c6a96", {"en": "Public library", "ar": "مكتبة عامة"},
-     {"en": "Ground and first floor plans at 1:200", "ar": "مسقطا الدور الأرضي والأول بمقياس 1:200"},
-     [("Library_GF_FF_Plans", {"en": "Ground and first floor plans", "ar": "مسقطا الدور الأرضي والأول"}, "Preview_Both_Plans_colour")]),
-    ("cultural-centre", "C", "#047857", {"en": "Cultural centre", "ar": "مركز ثقافي"},
-     {"en": "Ground and first floor plans at 1:200", "ar": "مسقطا الدور الأرضي والأول بمقياس 1:200"},
-     [("Cultural_Centre_GF_FF_Plans", {"en": "Ground and first floor plans", "ar": "مسقطا الدور الأرضي والأول"}, "Preview_Both_Plans_colour")]),
-]
-
-
-def build_drawings(profile):
-    site = profile.get("site_url", "").rstrip("/")
-    name_en = pick(profile["name"], "en")
-    sections = ""
-    for slug, _, _, title, desc, sheets in DRAWINGS:
-        folder = ROOT / "root" / "drawings" / slug
-        cards = ""
-        for stem, st, img in sheets:
-            pdfs = sorted(f.name for f in folder.glob(stem + "*.pdf") if f.name == stem + ".pdf" or re.fullmatch(re.escape(stem) + r"_A\d_.+\.pdf", f.name))
-            links = "".join(f'<a class="btn btn-sm{" btn-primary" if i == 0 else ""}" href="{slug}/{esc(f)}" target="_blank" rel="noopener">'
-                            f'PDF{" " + esc(f[len(stem):-4].strip("_").replace("_", " ")) if f[len(stem):-4] else ""}</a>'
-                            for i, f in enumerate(pdfs))
-            links += f'<a class="btn btn-sm" href="{slug}/{esc(stem)}.dxf" download>DXF</a>'
-            png = f"{slug}/{esc(img or stem)}.png"
-            cards += (f'<figure class="card dwg-card"><a href="{png}" target="_blank" rel="noopener">'
-                      f'<img src="{png}" alt="{esc(st["en"])}" loading="lazy"></a>'
-                      f'<figcaption><b>{bi(st)}</b><span class="actions">{links}</span></figcaption></figure>')
-        sections += (f'<section class="wrap" id="{slug}"><h2>{bi(title)}</h2><p class="lead">{bi(desc)}</p>'
-                     f'<div class="dwg-grid">{cards}</div></section>')
-    lead = {"en": "Architectural drawings to view, print or open in AutoCAD. Every sheet has a PDF to print and a DXF file to edit.",
-            "ar": "رسومات معمارية للعرض أو الطباعة أو الفتح على AutoCAD. لكل لوحة ملف PDF للطباعة وملف DXF للتعديل."}
-    style = ('<style>.dwg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}'
-             '.dwg-card{margin:0;display:flex;flex-direction:column}.dwg-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}'
-             '.dwg-card figcaption{padding:12px 14px;display:flex;flex-direction:column;gap:10px}.dwg-card .actions{display:flex;flex-wrap:wrap;gap:6px}</style>')
-    body = f"""
-<main>
-{page_hero("drawings")}
-<section class="wrap"><p class="lead">{bi(lead)}</p></section>
-{sections}
-</main>"""
-    desc = ("Architectural drawings with PDF and DXF downloads: a residential building on a 20 x 30 m plot, a public library and a cultural centre. | "
-            "رسومات معمارية بصيغ PDF وDXF: عمارة سكنية على أرض 20 × 30 م، ومكتبة عامة، ومركز ثقافي.")
-    kws = ["architectural drawings", "DXF", "AutoCAD", "floor plans", "working drawings", "residential building", "library plan", "cultural centre plan",
-           "رسومات معمارية", "مساقط", "لوحات تنفيذية", "عمارة سكنية", "أوتوكاد"]
-    AR_META.setdefault("drawings", (f"رسومات معمارية بصيغ PDF وDXF | {pick(profile['name'], 'ar')}",
-                                    "مساقط وواجهات وقطاعات ولوحات تنفيذية لعمارة سكنية ومكتبة عامة ومركز ثقافي، للعرض والطباعة والتعديل على AutoCAD."))
-    write_page("drawings", layout(profile, f"Architectural Drawings: Plans, Sections and Working Drawings (PDF, DXF) | {name_en}", desc,
-                                  body, "../", site + "/drawings/", style, "", "drawings", kws))
-    return [site + "/drawings/"]
+            f'<section class="wrap"><h2>{bi({"en": "Free tools for students", "ar": "أدوات مجانية للطلاب"})}</h2><div class="pgrid">{items}</div></section>')
 
 
 def build_pages(profile, papers, cards):
@@ -2131,9 +2058,6 @@ def write_search_index(profile, papers):
         add("tool", "tools/residential-matrix/", {"en": "Residential space matrix", "ar": "مصفوفة علاقات الفراغات السكنية"},
             ["adjacency matrix", "bubble diagram", "apartment", "residential building", "space planning", "minimum area", "natural ventilation", "patio", "building law",
              "مصفوفة العلاقات", "مخطط الفقاعات", "شقة", "عمارة سكنية", "الحد الأدنى للمساحات", "التهوية الطبيعية", "منور", "قانون البناء", "اللائحة التنفيذية"])
-        add("page", "drawings/", {"en": "Architectural drawings", "ar": "الرسومات المعمارية"},
-            ["drawings", "plans", "DXF", "PDF", "working drawings", "library", "cultural centre", "residential",
-             "رسومات", "مساقط", "لوحات تنفيذية", "مكتبة", "مركز ثقافي", "عمارة سكنية"])
         add("tool", "tools/stairs/", {"en": "Stair design calculator", "ar": "حاسبة تصميم السلالم"},
             ["stairs", "staircase", "riser", "tread", "سلم", "سلالم", "درج", "قائمة", "نائمة", "بسطة"])
         add("tool", "tools/u-value/", {"en": "Wall U-value calculator", "ar": "حاسبة العزل الحراري للحائط (معامل U)"},
@@ -2281,7 +2205,6 @@ def main():
 
     urls += build_tools(profile)
     urls += build_courses(profile)
-    urls += build_drawings(profile)
     write_search_index(profile, papers)
 
     site = profile.get("site_url", "").rstrip("/")
