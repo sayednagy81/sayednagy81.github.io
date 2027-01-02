@@ -141,8 +141,15 @@ def page_titles(out):
     return titles
 
 
+PROBLEMS = {
+    "no-key": "the repository secret GOATCOUNTER_TOKEN is missing (Settings > Secrets and variables > Actions > Repository secrets)",
+    "http-401": "GoatCounter does not know this key: create a new one and update the secret GOATCOUNTER_TOKEN",
+    "http-403": 'the key has no "Read statistics" permission: switch it on in GoatCounter > API',
+}
+
+
 def build_stats(code, token, out, site):
-    """Fresh totals, or the ones already on the live site if GoatCounter can't be reached, or None."""
+    """Fresh totals; else the ones already on the live site; else {"error": reason}, readable at /stats.json."""
     if token:
         try:
             now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
@@ -155,14 +162,18 @@ def build_stats(code, token, out, site):
                 "all": collect(code, token, START, now.strftime(fmt), titles, host, True),
             }
         except Exception as e:  # never stop the site build because of statistics
-            print(f"note: GoatCounter statistics unavailable ({e.__class__.__name__}: {e})")
+            # the code or class only: the text of some errors repeats the request, key included
+            reason = f"http-{e.code}" if isinstance(e, urllib.error.HTTPError) else e.__class__.__name__
     else:
-        print("note: GOATCOUNTER_TOKEN is not set, so the statistics panel has no new numbers")
+        reason = "no-key"
+    # "::warning" shows on the run's summary page in GitHub
+    print(f"::warning title=Visitor statistics::{PROBLEMS.get(reason, 'GoatCounter could not be read: ' + reason)}")
     try:
         with urllib.request.urlopen(site + "/stats.json", timeout=20) as r:
-            return json.loads(r.read().decode("utf-8"))
+            old = json.loads(r.read().decode("utf-8"))
     except Exception:
-        return None
+        old = {}
+    return old if old.get("month") else {"error": reason}
 
 
 def add(profile, out, site):
@@ -175,7 +186,7 @@ def add(profile, out, site):
         raise SystemExit('ERROR / خطأ: "goatcounter" must be the site code only, e.g. "sayed" for sayed.goatcounter.com / '
                          "اكتب رمز الموقع فقط وليس الرابط كاملًا")
     stats = build_stats(code, os.environ.get("GOATCOUNTER_TOKEN", "").strip(), out, site)
-    (out / "stats.json").write_text(json.dumps(stats or {}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (out / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     pages = panels = 0
     for f in out.rglob("*.html"):
@@ -194,4 +205,4 @@ def add(profile, out, site):
             panels += 1
         f.write_bytes(text.encode("utf-8"))
         pages += 1
-    print(f"analytics: counter on {pages} pages, panel on {panels}, numbers {'ready' if stats else 'not available yet'}")
+    print(f"analytics: counter on {pages} pages, panel on {panels}, numbers {'ready' if stats.get('month') else 'not available'}")

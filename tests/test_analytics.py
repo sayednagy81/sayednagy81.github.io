@@ -53,7 +53,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(r["series"], [("2026-12-28", 100)])               # events are not visits
 
     def test_pages(self):
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(A, "build_stats", lambda *a: None):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(A, "build_stats", lambda *a: {"error": "no-key"}):
             out = site(d)
             before = {f: f.read_bytes() for f in out.rglob("*.html")}
             A.add({}, out, "https://site.test")
@@ -64,7 +64,21 @@ class Tests(unittest.TestCase):
             self.assertIn("\r\n", tool)
             self.assertIn("data-panel", (out / "ar/index.html").read_text())
             self.assertEqual((out / "google1.html").read_text(), "google-site-verification")
-            self.assertEqual(json.loads((out / "stats.json").read_text()), {})
+            self.assertEqual(json.loads((out / "stats.json").read_text()), {"error": "no-key"})
+
+    def test_failure_reason_without_the_key(self):
+        def fail(error):
+            def api(*a, **k):
+                raise error
+            return api
+        http = lambda c: A.urllib.error.HTTPError("u", c, "x", {}, None)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(A.urllib.request, "urlopen", fail(OSError())), \
+                mock.patch("builtins.print") as out:
+            self.assertEqual(A.build_stats("demo", "", site(d), "https://site.test"), {"error": "no-key"})
+            for error, reason in ((http(401), "http-401"), (http(403), "http-403"), (ValueError("Bearer s3cret-key"), "ValueError")):
+                with mock.patch.object(A, "_api", fail(error)):
+                    self.assertEqual(A.build_stats("demo", "s3cret-key", site(d), "https://site.test"), {"error": reason})
+            self.assertNotIn("s3cret-key", str(out.call_args_list))
 
     def test_token_never_published(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(A, "_api", lambda c, t, path, **k: API[path]), \

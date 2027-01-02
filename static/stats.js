@@ -110,8 +110,7 @@
   function render() {
     var d = data && data[range];
     if (!d) {
-      body.innerHTML = '<p class="muted">' + w("Counting has just started. The first numbers appear within a few hours.",
-        "بدأ العدّ للتو، وتظهر أول الأرقام خلال ساعات قليلة.") + "</p>";
+      body.innerHTML = '<p class="muted">' + w("The numbers are not available at the moment.", "الأرقام غير متاحة حاليًا.") + "</p>";
       return;
     }
     var tab = function (key, en, ar) {
